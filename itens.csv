@@ -1,0 +1,197 @@
+categoria;id;nome no site
+# O que aparece no cardápio do site. O preço vem do panem (produto.preco_venda) quando roda gerar-cardapio.ps1.
+# Para tirar um item: apague a linha. Para pôr um novo: o id é o do cadastro do produto no panem.
+# Categorias (nesta ordem no site): natal, paes, paes-doces, salgados, lanches, doces, sobremesas, bolos, bolos-festa, festas
+natal;602;Chocotone 450 g
+natal;603;Chocotone 100 g
+natal;2267;Mini Chocotone Trufado
+natal;2268;Cookie Natalino
+paes;456;Pão Francês
+paes;2030;Pão de Queijo
+paes;2031;Pão de Queijo Mini
+paes;449;Pão Caseiro
+paes;563;Pão Caseiro com Queijo
+paes;526;Pão Caseirinho
+paes;554;Pão de Forma
+paes;528;Pão Integral
+paes;551;Pão Multigrãos
+paes;525;Pão Australiano
+paes;550;Pão Brioche
+paes;553;Pão Ciabatta
+paes;432;Focaccia
+paes;552;Pão de Batata
+paes;559;Pão de Mandioquinha
+paes;589;Pão de Milho
+paes;574;Pão Melão
+paes;591;Pão Tigre
+paes;592;Pão Sovado
+paes;457;Pão Sírio
+paes;453;Pão de Leite Ninho
+paes;527;Pão de Alho
+paes;529;Pão Recheado com Frios
+paes;555;Pão de Hambúrguer
+paes;557;Pão de Hot Dog
+paes;408;Bisnaguinha
+paes;2047;Broa
+paes;2177;Biscoito de Polvilho
+paes;531;Torrada
+paes-doces;2043;Sonho
+paes-doces;2083;Mini Sonho
+paes-doces;2049;Croissant
+paes-doces;2114;Croissant Recheado
+paes-doces;593;Trança de Avelã
+paes-doces;514;Rosca Doce com Creme
+paes-doces;506;Rosca de Laranja
+paes-doces;530;Rosquinha Doce
+paes-doces;428;Cueca Virada
+paes-doces;523;Fatia Húngara
+paes-doces;573;Carolina Açucarada
+paes-doces;524;Palmier
+salgados;2185;Coxinha de Frango
+salgados;2186;Coxinha de Frango com Catupiry
+salgados;2187;Coxinha de Carne
+salgados;2264;Risoles
+salgados;2188;Enrolado de Salsicha
+salgados;2116;Pastel
+salgados;2190;Esfirra de Carne
+salgados;2182;Empada de Frango com Catupiry
+salgados;2183;Empada de Frango com Palmito
+salgados;2184;Empada de Palmito
+salgados;2197;Assado de Presunto e Queijo
+salgados;2196;Trouxinha de Frango
+salgados;2104;Trouxinha de Frango com Palmito
+salgados;2106;Assado de Peito de Peru com Catupiry
+salgados;2191;Semi Folhado
+salgados;2119;Turca / Pizza
+salgados;2192;Hambúrguer
+salgados;2066;Baguete Recheada
+salgados;2120;Quiche
+salgados;2195;Fatia de Torta de Frango
+salgados;2193;Torta de Frango
+salgados;2149;Torta Ítalo
+salgados;590;Palito Folhado de Queijo
+lanches;2019;Cafezinho
+lanches;2050;Café Expresso
+lanches;2051;Café Expresso Duplo
+lanches;2093;Café Carioca
+lanches;2021;Pingado
+lanches;2248;Cappuccino Vegano
+lanches;2053;Chocolate Quente
+lanches;2074;Suco de Laranja
+lanches;2887;Soda Italiana
+lanches;2169;Pão na Chapa
+lanches;2084;Pão com Ovo
+lanches;2087;Toast de Ovos Mexidos
+lanches;2165;Misto Quente
+lanches;2164;Misto Frio
+lanches;2163;Bauru
+lanches;2167;Sanduíche de Mortadela Quente
+lanches;2166;Sanduíche de Mortadela
+lanches;2168;Sanduíche Natural
+lanches;2200;Sanduíche Natural Multigrãos
+lanches;2198;Wrap
+lanches;2160;Sopa
+doces;2023;Brownie
+doces;2092;Brownie Recheado
+doces;2134;Cookie
+doces;2136;Cookie Recheado
+doces;2026;Donut
+doces;2034;Bomba
+doces;572;Choux
+doces;511;Canudo Recheado
+doces;2108;Carolina Recheada
+doces;2174;Brigadeiro Recheado
+doces;2022;Cone Trufado
+doces;2109;Trufa
+doces;2018;Pão de Mel
+doces;461;Quindim
+doces;2033;Tortelete
+doces;2128;Morango do Amor
+doces;2884;Morango Cravejado
+doces;594;Cocadinha
+doces;512;Bolacha Petit Four
+doces;2080;Pote de Bolachas
+sobremesas;2062;Copo da Felicidade
+sobremesas;2061;Copo da Felicidade Mini
+sobremesas;2045;Mousse
+sobremesas;2102;Pudim
+sobremesas;2171;Tortelete de Pudim
+sobremesas;2110;Fatia de Cheesecake
+sobremesas;2095;Fatia de Torta Trufada
+sobremesas;537;Cheesecake
+sobremesas;568;Torta Cheesecake inteira
+sobremesas;586;Torta Trufada inteira
+sobremesas;569;Torta Doce inteira (sabores)
+bolos;2130;Fatia de Bolo
+bolos;2027;Fatia de Bolo Especial
+bolos;1930;Cupcake
+bolos;2044;Bolo Gelado (fatia)
+bolos;2886;Bolo Nuvem
+bolos;2025;Bento Cake
+bolos;2024;Bento Cake Especial
+bolos;2064;Bento Cake G Especial
+bolos;409;Bolo de Cenoura
+bolos;595;Bolo de Banana
+bolos;587;Bolo Crocante
+bolos;533;Bolo Simples de Cenoura
+bolos;542;Bolo Simples de Coco
+bolos;540;Bolo Simples de Fubá
+bolos;534;Bolo Simples de Laranja
+bolos;541;Bolo Simples de Nozes
+bolos;535;Bolo de Cenoura com Cobertura
+bolos;536;Bolo com Cobertura de Chocolate
+bolos;545;Bolo de Churros
+bolos;547;Bolo Cuca de Banana
+bolos;549;Bolo Formigueiro
+bolos;543;Bolo de Fubá com Goiabada
+bolos;546;Bolo de Limão com Cobertura
+bolos;548;Bolo com Cobertura de Ninho
+bolos;544;Bolo de Nozes com Cobertura
+bolos;561;Bolo Red Velvet com Cobertura
+bolos;570;Bolo de Maçã e Canela
+bolos;584;Bolo Mesclado
+bolos;415;Bolo de Milho
+bolos;597;Bolo de Fubá
+bolos;560;Bolo Caramelizado
+bolos;580;Bolo de Abacaxi Cremoso
+bolos;579;Bolo de Cocada Cremosa
+bolos;1932;Bolo Gelado
+bolos;513;Bolo Recheado
+bolos;588;Cuca Cremosa
+bolos;562;Rocambole
+bolos;598;Toalha Felpuda
+bolos-festa;496;Brigadeiro
+bolos-festa;495;Brigadeiro com Morango
+bolos-festa;582;Ninho
+bolos-festa;505;Ninho com Morango
+bolos-festa;538;Bombom de Morango
+bolos-festa;503;Morango com Suspiro
+bolos-festa;565;Prestígio
+bolos-festa;494;Alpino
+bolos-festa;564;Ouro Branco
+bolos-festa;498;Ferrero Rocher
+bolos-festa;507;Raffaello
+bolos-festa;500;Kinder
+bolos-festa;501;KitKat
+bolos-festa;499;Floresta Negra
+bolos-festa;508;Red Velvet
+bolos-festa;509;Sensação
+bolos-festa;510;Trufado
+bolos-festa;497;Nozes
+bolos-festa;596;Limão
+bolos-festa;492;Abacaxi
+bolos-festa;493;Abacaxi com Coco
+bolos-festa;575;Ameixa com Doce de Leite
+bolos-festa;502;Marta Rocha
+bolos-festa;576;Piscininha
+bolos-festa;571;Bolo Numérico
+festas;2039;Cento de Salgado Frito
+festas;2040;Cento de Salgado Frito Especial
+festas;2041;Cento de Salgado Assado
+festas;2042;Cento de Salgado Assado Especial
+festas;2037;Cento de Doces
+festas;2038;Cento de Doces Especiais
+festas;532;Mini Salgados (a peso)
+festas;2112;Mini Hambúrguer
+festas;567;Vol-au-vent
+festas;2076;Kit Bento Salgado
