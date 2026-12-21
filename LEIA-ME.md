@@ -2,6 +2,10 @@
 
 Domínio: brunacruz.com.br, registrado na Hostinger (DNS em dns-parking.com, ainda sem site em 21/12/2026).
 
+## Onde fica no ar
+GitHub: https://github.com/porthios-maestro/brunacruz-site — o GitHub Pages publica a pasta `publicar\` sozinho a cada
+envio para a main (`.github\workflows\publicar.yml`). Domínio brunacruz.com.br apontado no DNS da Hostinger para o GitHub.
+
 ## Pastas
 - `publicar\` — é o site. Tudo o que está aqui vai para a hospedagem (index.html, dados.js, img\).
 - `itens.csv` — quais produtos aparecem, em que categoria e com que nome. O id é o do produto no panem.
