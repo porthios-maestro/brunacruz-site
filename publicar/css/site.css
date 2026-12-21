@@ -396,3 +396,28 @@ footer .aviso { grid-column: 1 / -1; text-align: left; border-top: 1px solid rgb
   .cab-pagina::after { opacity: .35; }
   footer .paginas { grid-column: 1 / -1; }
 }
+
+/* sobre: história */
+.historia-corpo { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: clamp(28px, 5vw, 72px); align-items: start; }
+.relato { max-width: 66ch; }
+.relato p { font-size: 18px; line-height: 1.75; color: var(--grafite-2); }
+.relato p + p { margin-top: 18px; }
+.relato .abre { font: 500 clamp(22px, 2.2vw, 27px)/1.45 var(--display); color: var(--grafite); }
+.relato h3 { font-size: clamp(24px, 2.4vw, 30px); margin: 40px 0 16px; }
+.relato .assina { font: 600 26px var(--display); color: var(--coral-forte); margin-top: 28px; }
+.lateral { position: sticky; top: 110px; display: grid; gap: 24px; }
+.citacao { margin: 0; background: var(--rosa); border-radius: var(--raio); padding: 30px 28px 26px; font: 500 22px/1.4 var(--display); position: relative; overflow: hidden; }
+.citacao::after { content: ""; position: absolute; right: -30px; bottom: -40px; width: 150px; height: 150px; background: url(/img/coracao-branco.svg) center/contain no-repeat; opacity: .5; }
+.citacao cite { display: block; margin-top: 14px; font: 700 15px var(--texto); font-style: normal; color: var(--grafite-2); position: relative; z-index: 1; }
+.linha-tempo { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(14px, 2vw, 22px); position: relative; }
+.linha-tempo li { background: var(--branco); border-radius: var(--raio); padding: 26px 24px; box-shadow: var(--sombra); display: flex; flex-direction: column; gap: 6px; }
+.linha-tempo .quando { align-self: flex-start; background: var(--grafite); color: var(--branco); border-radius: 999px; padding: 5px 14px; font-weight: 700; font-size: 13px; margin-bottom: 8px; }
+.linha-tempo li:nth-child(2) .quando { background: var(--coral-forte); }
+.linha-tempo li:nth-child(3) .quando { background: var(--verde-forte); }
+.linha-tempo b { font: 600 23px/1.15 var(--display); }
+.linha-tempo span:last-child { color: var(--cinza); }
+footer .lema { font-style: italic; margin-top: 4px; }
+@media (max-width: 1000px) {
+  .historia-corpo, .linha-tempo { grid-template-columns: minmax(0, 1fr); }
+  .lateral { position: static; }
+}
