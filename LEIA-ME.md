@@ -36,3 +36,11 @@ Trocar em `loja.json` **e** no bloco `application/ld+json` do `publicar\index.ht
 ## Regras de encomenda mostradas no site
 Vêm de D:\panem\docs\ENCOMENDAS-BRIEFING.md: 24 h de antecedência, 100 g de bolo por pessoa,
 centos a partir de 50 (até 4 sabores, mínimo 25 de cada), acima de R$ 250 entrada de 30%.
+
+## Páginas (Início, Cardápio, Encomendas, Empresas, Sobre)
+- Os textos ficam em `paginas\` (uma página por arquivo). O topo, o rodapé, a sacola e o mapa são comuns
+  e ficam em `paginas\_partes\`. O visual está em `publicar\css\site.css` e as funções em `publicar\js\site.js`.
+- Depois de editar, rode `montar-site.ps1`: ele gera os `.html` de `publicar\` (não edite esses à mão).
+- Espaços que ainda esperam foto ou texto têm `data-falta="..."`: ficam escondidos no site.
+  Para vê-los marcados, abra qualquer página com `?rascunho` no fim do endereço; `?pronto` desliga.
+- O que falta coletar está em `BRIEFING.md`.

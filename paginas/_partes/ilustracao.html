@@ -1,0 +1,81 @@
+        <svg viewBox="0 0 640 540" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="g-crosta" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#EDB879"/><stop offset="1" stop-color="#B8733A"/></linearGradient>
+            <linearGradient id="g-rosca" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F0C189"/><stop offset="1" stop-color="#C98444"/></linearGradient>
+            <linearGradient id="g-arco" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF" stop-opacity=".95"/><stop offset="1" stop-color="#FCEFF1"/></linearGradient>
+            <clipPath id="c-base"><rect x="178" y="300" width="244" height="104" rx="16"/></clipPath>
+            <clipPath id="c-topo"><rect x="226" y="214" width="148" height="88" rx="14"/></clipPath>
+            <clipPath id="c-xic"><path d="M432 372h76v26a38 30 0 0 1-76 0Z"/></clipPath>
+          </defs>
+          <!-- vitrine: arco verde-água ao fundo -->
+          <path d="M70 540V250A250 250 0 0 1 570 250V540Z" fill="url(#g-arco)"/>
+          <path d="M112 540V258A208 208 0 0 1 528 258V540Z" fill="#FCEFF1" opacity=".8"/>
+          <circle cx="470" cy="120" r="5" fill="#6BDAD5"/><circle cx="150" cy="170" r="4" fill="#6BDAD5" opacity=".8"/><circle cx="520" cy="200" r="3" fill="#EC9687"/>
+          <path d="M175 110c0-14 22-14 22 0s-30 16-30-2 36-22 38 2" fill="none" stroke="#6BDAD5" stroke-width="5" stroke-linecap="round" opacity=".6"/>
+          <!-- balcão -->
+          <rect x="-10" y="430" width="660" height="22" rx="6" fill="#FFF8E2"/>
+          <rect x="-10" y="452" width="660" height="100" fill="#F1E6B2"/>
+          <rect x="-10" y="452" width="660" height="8" fill="#E4D592"/>
+          <!-- sombras no balcão -->
+          <ellipse cx="300" cy="440" rx="140" ry="9" fill="#1F2224" opacity=".12"/>
+          <ellipse cx="108" cy="440" rx="78" ry="8" fill="#1F2224" opacity=".12"/>
+          <ellipse cx="478" cy="440" rx="62" ry="7" fill="#1F2224" opacity=".12"/>
+          <ellipse cx="598" cy="440" rx="80" ry="9" fill="#1F2224" opacity=".12"/>
+          <!-- prato da rosca -->
+          <ellipse cx="108" cy="430" rx="78" ry="12" fill="#fff"/>
+          <ellipse cx="108" cy="428" rx="60" ry="8" fill="#F4F1F1"/>
+          <!-- rosca (a espiral da marca) -->
+          <g transform="translate(108 396) scale(1 .78)">
+            <circle r="50" fill="url(#g-rosca)"/>
+            <path d="M0 0m-5 0a5 5 0 1 1 10 0a11 11 0 1 1-22 0a17 17 0 1 1 34 0a24 24 0 1 1-48 0a31 31 0 1 1 62 0" fill="none" stroke="#A9682F" stroke-width="5" stroke-linecap="round"/>
+            <path d="M-34-18c14-10 30-12 46-4M-40 8c20 6 44 4 70-8M-20 30c14 2 30-2 42-10" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" opacity=".9"/>
+          </g>
+          <!-- prato: a faixa curva do logo -->
+          <path transform="translate(300 384) scale(.86) translate(-540 -668)" fill="#A2DFD5" d="M 684.285156 665.609375 C 590.929688 702.480469 487.078125 702.503906 393.867188 665.90625 C 390.398438 664.546875 386.460938 665.945312 384.597656 669.167969 L 375.230469 688.082031 C 372.925781 692.070312 374.695312 697.1875 378.976562 698.886719 C 484.03125 740.59375 595.816406 742.417969 701.035156 700.414062 C 705.308594 698.707031 707.070312 693.597656 704.769531 689.613281 L 693.566406 668.867188 C 691.703125 665.636719 687.753906 664.238281 684.285156 665.609375 "/>
+          <!-- bolo: andar de baixo -->
+          <g clip-path="url(#c-base)">
+            <rect x="178" y="300" width="244" height="104" fill="#F9EBCF"/>
+            <rect x="372" y="300" width="50" height="104" fill="#EBD5AA"/>
+            <rect x="178" y="352" width="244" height="10" fill="#F2C6CE"/>
+            <rect x="178" y="300" width="244" height="30" fill="#F2C6CE"/>
+            <rect x="372" y="300" width="50" height="30" fill="#E7A3B1"/>
+          </g>
+          <g fill="#F2C6CE">
+            <rect x="192" y="318" width="16" height="30" rx="8"/><rect x="222" y="318" width="16" height="20" rx="8"/><rect x="252" y="318" width="16" height="36" rx="8"/>
+            <rect x="284" y="318" width="16" height="24" rx="8"/><rect x="316" y="318" width="16" height="32" rx="8"/><rect x="348" y="318" width="16" height="18" rx="8"/>
+          </g>
+          <g fill="#E7A3B1"><rect x="380" y="318" width="16" height="28" rx="8"/><rect x="404" y="318" width="14" height="20" rx="7"/></g>
+          <!-- bolo: andar de cima -->
+          <g clip-path="url(#c-topo)">
+            <rect x="226" y="214" width="148" height="88" fill="#F9EBCF"/>
+            <rect x="342" y="214" width="32" height="88" fill="#EBD5AA"/>
+            <rect x="226" y="214" width="148" height="26" fill="#F2C6CE"/>
+            <rect x="342" y="214" width="32" height="26" fill="#E7A3B1"/>
+            <rect x="226" y="262" width="148" height="8" fill="#F2C6CE"/>
+          </g>
+          <g fill="#F2C6CE"><rect x="238" y="230" width="14" height="26" rx="7"/><rect x="264" y="230" width="14" height="16" rx="7"/><rect x="290" y="230" width="14" height="30" rx="7"/><rect x="316" y="230" width="14" height="20" rx="7"/></g>
+          <rect x="348" y="230" width="14" height="24" rx="7" fill="#E7A3B1"/>
+          <!-- confeitos -->
+          <g stroke-linecap="round" stroke-width="5">
+            <path d="M246 222l8-3" stroke="#6BDAD5"/><path d="M276 226l7 3" stroke="#fff"/><path d="M330 220l8-2" stroke="#F1E6B2"/>
+            <path d="M206 310l8-3" stroke="#6BDAD5"/><path d="M240 306l7 3" stroke="#F1E6B2"/><path d="M300 310l8-2" stroke="#fff"/><path d="M350 306l7 3" stroke="#6BDAD5"/><path d="M392 310l6-3" stroke="#F1E6B2"/>
+          </g>
+          <!-- coração de bico de confeitar (a vela do bolo, como no logo) -->
+          <path transform="translate(300 168) scale(.66) translate(-539 -418)" fill="#F1B1C5" d="M 503.707031 437.628906 C 488.03125 421.953125 496.347656 385.175781 521.433594 387.675781 C 524.453125 387.914062 526.414062 391.042969 525.382812 393.890625 C 509.304688 458.089844 591.511719 429.957031 553.570312 391.042969 C 548.25 385.609375 540.433594 393.960938 545.578125 399.117188 C 566.160156 425.390625 522.152344 430.6875 538.320312 394.085938 C 544.183594 385.941406 550.339844 381.160156 560.851562 383.675781 C 576.394531 387.539062 583.613281 396.53125 584.851562 406.816406 C 588.390625 436.191406 543.171875 476.144531 503.707031 437.628906 M 597 405.832031 C 595.597656 380.175781 556.523438 359.570312 535.3125 379.015625 C 505.585938 365.863281 479.949219 392.6875 483.277344 421.613281 C 486.847656 452.585938 515.277344 464.472656 540.039062 464.519531 C 569.074219 464.574219 597.742188 442.304688 597 405.832031 "/>
+          <!-- xícara -->
+          <ellipse cx="470" cy="434" rx="56" ry="10" fill="#fff"/>
+          <ellipse cx="470" cy="432" rx="40" ry="6" fill="#EEF1F3"/>
+          <path d="M508 382c22-4 30 26 6 30" fill="none" stroke="#fff" stroke-width="9" stroke-linecap="round"/>
+          <g clip-path="url(#c-xic)">
+            <rect x="432" y="372" width="76" height="70" fill="#fff"/>
+            <rect x="486" y="372" width="22" height="70" fill="#E8ECEF"/>
+            <rect x="432" y="386" width="76" height="10" fill="#6BDAD5"/>
+          </g>
+          <ellipse cx="470" cy="372" rx="38" ry="7" fill="#fff"/>
+          <ellipse cx="470" cy="373" rx="32" ry="5" fill="#7A4B2A"/>
+          <path d="M458 356c-8-10 8-14 0-26M476 352c-8-10 8-14 0-26" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" opacity=".85"/>
+          <!-- pão caseiro -->
+          <path d="M528 432C520 352 668 340 676 432Z" fill="url(#g-crosta)"/>
+          <path d="M600 352c40 4 70 30 76 80h-34c-2-40-20-66-42-80Z" fill="#A0622F" opacity=".35"/>
+          <path d="M556 392q12-12 28-8M588 376q12-10 28-6M622 372q12-8 26-2" fill="none" stroke="#F6D7A6" stroke-width="6" stroke-linecap="round"/>
+        </svg>

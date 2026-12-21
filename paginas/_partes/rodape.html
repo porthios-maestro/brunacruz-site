@@ -1,0 +1,82 @@
+<footer>
+  <div class="faixa">
+    <img src="/img/monograma-cor.png" alt="">
+    <div>
+      <b>Bruna Cruz Panificadora &amp; Confeitaria</b>
+      <p>Rua Quatá, 845 · Jardim Alvorada · Londrina - PR · (43) 3327-3255</p>
+    </div>
+    <nav class="paginas" aria-label="Páginas do site">
+      <a href="/">Início</a><a href="/cardapio/">Cardápio</a><a href="/encomendas/">Encomendas</a><a href="/empresas/">Empresas</a><a href="/sobre/">Sobre</a>
+    </nav>
+    <p class="aviso" id="aviso"></p>
+  </div>
+</footer>
+<!-- escolher item (bolo de festa, cento ou quantidade) -->
+<dialog id="dlg-item" aria-labelledby="dlg-item-titulo">
+  <form class="dlg" method="dialog" id="form-item" novalidate>
+    <div class="dlg-topo"><h3 id="dlg-item-titulo"></h3><button class="fechar" value="cancelar" formnovalidate aria-label="Fechar">×</button></div>
+    <div class="dlg-corpo" id="dlg-item-corpo"></div>
+    <div class="dlg-pe">
+      <p class="erro" id="dlg-item-erro"></p>
+      <button class="botao botao-zap" type="submit" value="ok">Pôr na encomenda</button>
+    </div>
+  </form>
+</dialog>
+
+<!-- sacola e finalizar -->
+<dialog id="dlg-sacola" class="gaveta" aria-labelledby="dlg-sacola-titulo">
+  <div class="dlg">
+    <div class="dlg-topo"><h3 id="dlg-sacola-titulo">Minha encomenda</h3><button class="fechar" type="button" data-fechar aria-label="Fechar">×</button></div>
+    <div class="dlg-corpo">
+      <div id="passo-itens"></div>
+      <form id="passo-dados" hidden novalidate>
+        <button class="link" type="button" id="voltar-itens">← Voltar aos itens</button>
+        <div style="height:14px"></div>
+        <label class="campo"><span>Seu nome</span><input id="f-nome" name="nome" autocomplete="name" required></label>
+        <label class="campo"><span>Seu telefone (WhatsApp)</span><input id="f-fone" name="fone" type="tel" inputmode="tel" autocomplete="tel" placeholder="(43) 9 0000-0000" required></label>
+        <div class="campo"><span>Como você quer receber?</span>
+          <div class="escolha">
+            <label><input type="radio" name="receber" value="retirada" checked>Retirar na loja</label>
+            <label><input type="radio" name="receber" value="entrega">Entrega</label>
+          </div>
+          <small id="info-receber"></small>
+        </div>
+        <div id="campos-entrega" hidden>
+          <label class="campo"><span>Endereço (rua e número)</span><input id="f-endereco" name="endereco" autocomplete="street-address"></label>
+          <div class="duas">
+            <label class="campo"><span>Bairro</span><input id="f-bairro" name="bairro"></label>
+            <label class="campo"><span>Complemento</span><input id="f-complemento" name="complemento" placeholder="opcional"></label>
+          </div>
+          <div class="duas">
+            <label class="campo"><span>Quem vai receber</span><input id="f-recebe" name="recebe"></label>
+            <label class="campo"><span>Telefone de quem recebe</span><input id="f-fone-recebe" name="fone_recebe" type="tel" inputmode="tel"></label>
+          </div>
+        </div>
+        <div class="duas">
+          <label class="campo"><span>Para que dia?</span><input id="f-data" name="data" type="date" required></label>
+          <label class="campo"><span>Horário</span><select id="f-hora" name="hora" required></select></label>
+        </div>
+        <p class="campo"><small>Pedimos pelo menos 24 horas de antecedência. Segunda a sábado, 6h30 às 19h30; domingo, 7h às 12h.</small></p>
+        <div class="campo"><span>Forma de pagamento</span>
+          <div class="escolha">
+            <label><input type="radio" name="pagamento" value="Pix" checked>Pix</label>
+            <label><input type="radio" name="pagamento" value="Cartão">Cartão</label>
+            <label><input type="radio" name="pagamento" value="Dinheiro">Dinheiro</label>
+          </div>
+        </div>
+        <label class="campo"><span>Observações</span><textarea id="f-obs" name="obs" placeholder="opcional"></textarea></label>
+      </form>
+      <div id="passo-enviado" hidden>
+        <h3 style="font-size:26px;margin-bottom:10px">Quase lá!</h3>
+        <p>Abrimos o WhatsApp da Bruna Cruz com a sua encomenda escrita. <b>Toque em enviar lá no WhatsApp</b>: a encomenda só vale depois que a gente responder confirmando.</p>
+        <p style="margin-top:10px">Se o WhatsApp não abriu, <a id="link-reenviar" target="_blank" rel="noopener"><b>toque aqui</b></a>.</p>
+      </div>
+    </div>
+    <div class="dlg-pe" id="sacola-pe"></div>
+  </div>
+</dialog>
+
+<div class="aviso-sacola" id="aviso-sacola" role="status" aria-live="polite"><span></span><button type="button" id="ver-sacola">Ver encomenda</button></div>
+
+<script src="/dados.js"></script>
+<script src="/js/site.js"></script>
