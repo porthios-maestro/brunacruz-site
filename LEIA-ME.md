@@ -9,6 +9,14 @@ Domínio: brunacruz.com.br, registrado na Hostinger (DNS em dns-parking.com, ain
   Horário, por exemplo: `"horario": [{"dias": "Seg a sáb", "horas": "6h às 20h"}, {"dias": "Dom", "horas": "6h às 12h"}]`
 - `gerar-cardapio.ps1` — lê os preços atuais no panem (só leitura) e regrava `publicar\dados.js`.
 
+## Encomendas pelo site
+Todo item do cardápio tem o botão **Adicionar**. Os bolos de festa pedem o número de pessoas (100 g cada, mínimo 1 kg),
+a massa, a decoração, a escrita e o tema. Os centos pedem os sabores (mínimo 50, até 4 sabores, 25 de cada).
+Na sacola, o cliente informa nome, telefone, retirada ou entrega, dia e horário (com 24 h de antecedência) e a forma
+de pagamento. **Enviar pelo WhatsApp** abre o WhatsApp da loja com a encomenda escrita. Ela só vale depois que a loja
+confirmar; a atendente lança no PDV. Nada passa por servidor: a sacola fica no próprio navegador do cliente.
+Massas e decorações vêm do panem (Encomendas › opções); os sabores dos centos são texto livre por enquanto.
+
 ## Atualizar preços
 1. Rodar `.\gerar-cardapio.ps1` (avisa se algum item saiu do panem ou ficou sem preço).
 2. Mandar `publicar\dados.js` para a hospedagem.

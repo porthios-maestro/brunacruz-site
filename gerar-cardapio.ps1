@@ -22,13 +22,24 @@ $fora = @()
 $saida = foreach ($i in $itens) {
     $p = $precos[$i.id]
     if (-not $p) { $fora += "$($i.id) $($i.nome)"; continue }
-    [ordered]@{ c = $i.cat; n = $i.nome; p = $p.preco; u = $p.un }
+    [ordered]@{ i = $i.id; c = $i.cat; n = $i.nome; p = $p.preco; u = $p.un }
 }
+
+# Opções de bolo de encomenda (as mesmas do assistente de encomendas do PDV); a massa "da vitrine" não entra.
+$sqlOp = "select tipo, nome from encomenda_opcao where ativo and tipo in ('massa','decoracao') " +
+         "and nome not ilike '%vitrine%' order by tipo, " +
+         "case when nome ilike 'branca%' then 0 when nome ilike 'preta%' then 1 else 2 end, ordem, nome"
+$op = & $psql -h localhost -U postgres -d $Banco -w -A -t -F '|' -c $sqlOp
+if ($LASTEXITCODE -ne 0) { throw 'Não consegui ler as opções de encomenda do panem.' }
+$massas = @(); $decoracoes = @()
+foreach ($l in $op) { if ($l) { $c = $l.Split('|'); if ($c[0] -eq 'massa') { $massas += $c[1] } else { $decoracoes += $c[1] } } }
 
 $loja = Get-Content "$aqui\loja.json" -Raw -Encoding UTF8 | ConvertFrom-Json
 $dados = [ordered]@{
     atualizado = (Get-Date -Format 'dd/MM/yyyy')
     loja       = $loja
+    massas     = @($massas)
+    decoracoes = @($decoracoes)
     itens      = @($saida)
 }
 $js = 'window.CARDAPIO = ' + ($dados | ConvertTo-Json -Depth 5 -Compress) + ";`n"
