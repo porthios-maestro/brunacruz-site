@@ -43,9 +43,14 @@
   },
   "openingHoursSpecification": [{
     "@type": "OpeningHoursSpecification",
-    "dayOfWeek": ["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"],
+    "dayOfWeek": ["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"],
     "opens": "06:30",
     "closes": "19:30"
+  }, {
+    "@type": "OpeningHoursSpecification",
+    "dayOfWeek": "Sunday",
+    "opens": "07:00",
+    "closes": "12:00"
   }]
 }
 </script>
@@ -371,7 +376,7 @@
           <label class="campo"><span>Para que dia?</span><input name="data" type="date" required></label>
           <label class="campo"><span>Horário</span><select name="hora" required></select></label>
         </div>
-        <p class="campo"><small>Pedimos pelo menos 24 horas de antecedência.</small></p>
+        <p class="campo"><small>Pedimos pelo menos 24 horas de antecedência. Segunda a sábado, 6h30 às 19h30; domingo, 7h às 12h.</small></p>
         <div class="campo"><span>Forma de pagamento</span>
           <div class="escolha">
             <label><input type="radio" name="pagamento" value="Pix" checked>Pix</label>
@@ -691,9 +696,23 @@
 
   // ---------- dados e envio ----------
   const F = passoDados.elements;
-  const horas = [];
-  for (let m = 6 * 60 + 30; m <= 19 * 60; m += 30) horas.push(String(Math.floor(m / 60)).padStart(2, '0') + ':' + String(m % 60).padStart(2, '0'));
-  F.hora.innerHTML = '<option value="">Escolha</option>' + horas.map(h => `<option>${h}</option>`).join('');
+  // horários de retirada/entrega conforme o dia (domingo tem expediente menor), de 30 em 30 min até meia hora antes de fechar
+  const EXP = loja.expediente || { semana: { abre: '06:30', fecha: '19:30' }, domingo: { abre: '07:00', fecha: '12:00' } };
+  const minutos = (h) => { const [a, b] = h.split(':').map(Number); return a * 60 + b; };
+  const hhmm = (m) => String(Math.floor(m / 60)).padStart(2, '0') + ':' + String(m % 60).padStart(2, '0');
+  const ehDomingo = (data) => data && new Date(data + 'T12:00:00').getDay() === 0;
+  function horasDo(data) {
+    const e = ehDomingo(data) ? EXP.domingo : EXP.semana, r = [];
+    for (let m = minutos(e.abre); m <= minutos(e.fecha) - 30; m += 30) r.push(hhmm(m));
+    return r;
+  }
+  function preencherHoras() {
+    const antes = F.hora.value, lista = horasDo(F.data.value);
+    F.hora.innerHTML = '<option value="">Escolha</option>' + lista.map(h => `<option>${h}</option>`).join('');
+    if (lista.includes(antes)) F.hora.value = antes;
+  }
+  F.data.addEventListener('change', preencherHoras);
+  preencherHoras();
   const hojeMais = (d) => { const x = new Date(); x.setDate(x.getDate() + d); return x.toISOString().slice(0, 10); };
   F.data.min = hojeMais(1);
   try { F.nome.value = localStorage.getItem(CHAVE + '-nome') || ''; F.fone.value = localStorage.getItem(CHAVE + '-fone') || ''; } catch (e) {}
@@ -729,6 +748,8 @@
     }
     if (!v('data')) return falta('Escolha o dia.', 'data');
     if (!v('hora')) return falta('Escolha o horário.', 'hora');
+    if (!horasDo(v('data')).includes(v('hora')))
+      return falta(ehDomingo(v('data')) ? 'No domingo abrimos das 7h às 12h. Escolha outro horário.' : 'Escolha um horário entre 6h30 e 19h.', 'hora');
     const quando = new Date(v('data') + 'T' + v('hora') + ':00');
     if (isNaN(quando) || quando - new Date() < 24 * 3600 * 1000)
       return falta('Precisamos de pelo menos 24 horas de antecedência. Escolha outro dia ou horário.', 'data');

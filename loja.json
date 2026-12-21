@@ -8,5 +8,12 @@
   "whatsapp": "554333273255",
   "email": "contato@brunacruz.com.br",
   "instagram": "",
-  "horario": [{ "dias": "Todos os dias", "horas": "6h30 às 19h30" }]
+  "horario": [
+    { "dias": "Segunda a sábado", "horas": "6h30 às 19h30" },
+    { "dias": "Domingo", "horas": "7h às 12h" }
+  ],
+  "expediente": {
+    "semana":  { "abre": "06:30", "fecha": "19:30" },
+    "domingo": { "abre": "07:00", "fecha": "12:00" }
+  }
 }
