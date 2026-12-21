@@ -22,8 +22,16 @@ confirmar; a atendente lança no PDV. Nada passa por servidor: a sacola fica no 
 Massas e decorações vêm do panem (Encomendas › opções); os sabores dos centos são texto livre por enquanto.
 
 ## Atualizar preços
-1. Rodar `.\gerar-cardapio.ps1` (avisa se algum item saiu do panem ou ficou sem preço).
-2. Mandar `publicar\dados.js` para a hospedagem.
+Automático: a tarefa agendada **"Site Bruna Cruz - precos"** roda `atualizar-site.ps1` todo dia às 6h (usuário
+Administrador, logado). Ela gera os dados pelo panem e, se algo mudou, faz commit e envia ao GitHub; o site se atualiza
+sozinho. Resultado em `atualizar-site.log`. Para atualizar na hora: `.\atualizar-site.ps1`.
+
+## Horário ou endereço mudou
+Trocar em `loja.json` **e** no bloco `application/ld+json` do `publicar\index.html` (é o que o Google lê).
+
+## Google e WhatsApp
+`img\compartilhar.png` é a prévia do link no WhatsApp/Facebook. `robots.txt`, `sitemap.xml` e `404.html` ficam em
+`publicar\`. Para aparecer melhor no Google Maps, o ideal é ter o Perfil da Empresa no Google com o link do site.
 
 ## Regras de encomenda mostradas no site
 Vêm de D:\panem\docs\ENCOMENDAS-BRIEFING.md: 24 h de antecedência, 100 g de bolo por pessoa,
