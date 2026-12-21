@@ -409,11 +409,12 @@ footer .aviso { grid-column: 1 / -1; text-align: left; border-top: 1px solid rgb
 .citacao { margin: 0; background: var(--rosa); border-radius: var(--raio); padding: 30px 28px 26px; font: 500 22px/1.4 var(--display); position: relative; overflow: hidden; }
 .citacao::after { content: ""; position: absolute; right: -30px; bottom: -40px; width: 150px; height: 150px; background: url(/img/coracao-branco.svg) center/contain no-repeat; opacity: .5; }
 .citacao cite { display: block; margin-top: 14px; font: 700 15px var(--texto); font-style: normal; color: var(--grafite-2); position: relative; z-index: 1; }
-.linha-tempo { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(14px, 2vw, 22px); position: relative; }
+.linha-tempo { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(14px, 2vw, 22px); position: relative; }
 .linha-tempo li { background: var(--branco); border-radius: var(--raio); padding: 26px 24px; box-shadow: var(--sombra); display: flex; flex-direction: column; gap: 6px; }
 .linha-tempo .quando { align-self: flex-start; background: var(--grafite); color: var(--branco); border-radius: 999px; padding: 5px 14px; font-weight: 700; font-size: 13px; margin-bottom: 8px; }
-.linha-tempo li:nth-child(2) .quando { background: var(--coral-forte); }
-.linha-tempo li:nth-child(3) .quando { background: var(--verde-forte); }
+.linha-tempo li:nth-child(2) .quando { background: #8A7520; }
+.linha-tempo li:nth-child(3) .quando { background: var(--coral-forte); }
+.linha-tempo li:nth-child(4) .quando { background: var(--verde-forte); }
 .linha-tempo b { font: 600 23px/1.15 var(--display); }
 .linha-tempo span:last-child { color: var(--cinza); }
 footer .lema { font-style: italic; margin-top: 4px; }
@@ -421,3 +422,4 @@ footer .lema { font-style: italic; margin-top: 4px; }
   .historia-corpo, .linha-tempo { grid-template-columns: minmax(0, 1fr); }
   .lateral { position: static; }
 }
+@media (min-width: 1001px) and (max-width: 1240px) { .linha-tempo { grid-template-columns: repeat(2, minmax(0, 1fr)); } }

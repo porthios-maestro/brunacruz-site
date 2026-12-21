@@ -53,3 +53,4 @@ Do celular e do Instagram. Elas precisam ser escolhidas e tratadas (corte, luz, 
 ## Andamento
 - 21/12/2026: estrutura de 5 páginas aprovada e publicada. Galeria, história da Bruna, fotos da loja e detalhes de empresas aparecem só com `?rascunho` até chegarem.
 - 21/12/2026: história da Bruna recebida e publicada em /sobre/ (resumo no Início). Essência da marca: "tradição que se renova, sem perder o carinho e o cuidado de sempre" (tom carinhoso e próximo); entrou no rodapé.
+- 21/12/2026: Instagram @abruna_cruz. A padaria abriu em 22/05/1991 como Padaria Ruby; a Bruna Cruz assumiu em 01/12/2019 (linha do tempo em /sobre/, foundingDate 1991-05-22).
