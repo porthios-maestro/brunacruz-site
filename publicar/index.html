@@ -2,8 +2,9 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Bruna Cruz Panificadora &amp; Confeitaria · Cardápio</title>
+<meta name="claude:search" content="Site de cardápio e encomendas de uma padaria e confeitaria. A pessoa procura itens por categoria, vê os preços, monta uma encomenda de bolos, centos e outros itens e envia pelo WhatsApp. Visual rosa e verde-água com ilustração de bolo, rosca, café e pão no balcão.">
 <meta name="description" content="Cardápio da Bruna Cruz Panificadora & Confeitaria, no Jardim Alvorada, em Londrina: pães, salgados, doces, bolos e encomendas para festas.">
 <link rel="canonical" href="https://brunacruz.com.br/">
 <meta property="og:type" content="website">
@@ -17,6 +18,7 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#F2C6CE">
+<meta name="color-scheme" content="light">
 <link rel="icon" type="image/png" href="img/monograma-cor.png">
 <link rel="apple-touch-icon" href="img/icone-celular.png">
 <script type="application/ld+json">
@@ -56,180 +58,249 @@
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Figtree:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
   :root {
-    --verde: #6BDAD5; --verde-claro: #A6E6E2; --verde-fundo: #E9F8F7;
-    --rosa: #F2C6CE; --rosa-claro: #F7DDE2; --rosa-fundo: #FDF3F5;
-    --creme: #F1E6B2; --coral: #EC9687; --gelo: #DDE5ED; --cinza: #5E6B75;
-    --grafite: #1F2224; --branco: #fff;
-    --raio: 18px;
-    --sombra: 0 1px 2px rgba(31,34,36,.06), 0 6px 18px rgba(31,34,36,.06);
+    --rosa: #F2C6CE; --rosa-2: #F7DCE1; --rosa-3: #FCEFF1; --rosa-forte: #E7A3B1;
+    --verde: #6BDAD5; --verde-2: #A9E8E4; --verde-3: #E6F8F6; --verde-forte: #2E9E98;
+    --creme: #F1E6B2; --creme-2: #FBF6DF; --coral: #EC9687; --coral-forte: #D9604C;
+    --grafite: #1F2224; --grafite-2: #3A4046; --cinza: #6B7680; --linha: #ECE6E7;
+    --branco: #fff; --fundo: #FFFCFB;
+    --raio: 22px; --raio-p: 14px;
+    --sombra: 0 1px 2px rgba(31,34,36,.05), 0 10px 30px -12px rgba(31,34,36,.18);
+    --sombra-p: 0 1px 2px rgba(31,34,36,.06), 0 4px 14px -6px rgba(31,34,36,.16);
+    --gutter: max(5vw, 16px);
+    --display: Fredoka, "Nunito", ui-rounded, system-ui, sans-serif;
+    --texto: Figtree, system-ui, -apple-system, "Segoe UI", sans-serif;
   }
-  * { box-sizing: border-box; }
-  html { scroll-behavior: smooth; scroll-padding-top: 130px; }
-  body { margin: 0; font-family: Nunito, system-ui, sans-serif; color: var(--grafite); background: var(--branco); line-height: 1.5; }
-  h1, h2, h3 { font-family: Fredoka, Nunito, sans-serif; font-weight: 600; line-height: 1.15; margin: 0; }
+  * { box-sizing: border-box; min-width: 0; }
+  html { scroll-behavior: smooth; scroll-padding-top: 140px; }
+  body { margin: 0; font: 16px/1.6 var(--texto); color: var(--grafite); background: var(--fundo); overflow-x: clip; -webkit-font-smoothing: antialiased; }
+  h1, h2, h3 { font-family: var(--display); font-weight: 600; line-height: 1.05; margin: 0; letter-spacing: -.01em; }
+  p { margin: 0; }
   a { color: inherit; }
   img { max-width: 100%; height: auto; display: block; }
-  .faixa { max-width: 1120px; margin: 0 auto; padding: 0 20px; }
+  button { font: inherit; color: inherit; }
+  :focus-visible { outline: 3px solid var(--verde-forte); outline-offset: 2px; border-radius: 8px; }
+  .faixa { max-width: 1240px; margin: 0 auto; padding-inline: var(--gutter); }
+  .band { padding-block: clamp(48px, 7vw, 104px); }
+
+  /* botões */
+  .botao { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 48px; border: 0; border-radius: 999px;
+           padding: 12px 24px; font: 700 16px var(--texto); text-decoration: none; cursor: pointer; white-space: nowrap; transition: transform .15s, background .15s, box-shadow .15s; }
+  .botao svg { width: 20px; height: 20px; flex: none; }
+  .botao:active { transform: translateY(1px); }
+  .botao-zap { background: var(--grafite); color: var(--branco); box-shadow: 0 6px 18px -8px rgba(31,34,36,.6); }
+  .botao-zap:hover { background: #000; }
+  .botao-claro { background: var(--branco); color: var(--grafite); box-shadow: inset 0 0 0 1.5px rgba(31,34,36,.18); }
+  .botao-claro:hover { box-shadow: inset 0 0 0 1.5px var(--grafite); }
 
   /* topo */
-  header { position: sticky; top: 0; z-index: 20; background: rgba(255,255,255,.96); backdrop-filter: blur(6px); border-bottom: 1px solid #eef0f2; }
-  header .faixa { display: flex; align-items: center; gap: 20px; height: 68px; }
-  header .marca img { height: 44px; width: auto; }
-  header nav { display: flex; gap: 22px; margin-left: auto; font-weight: 700; font-size: 15px; }
-  header nav a { text-decoration: none; }
-  header nav a:hover { text-decoration: underline; text-underline-offset: 4px; text-decoration-color: var(--coral); }
-  .botao { display: inline-flex; align-items: center; gap: 8px; border: 0; border-radius: 999px; padding: 11px 20px; font: 800 15px Nunito, sans-serif; text-decoration: none; cursor: pointer; white-space: nowrap; }
-  .botao svg { width: 18px; height: 18px; flex: none; }
-  .botao-zap { background: var(--grafite); color: var(--branco); }
-  .botao-zap:hover { background: #000; }
-  .botao-claro { background: var(--branco); color: var(--grafite); box-shadow: var(--sombra); }
-  .botao-claro:hover { background: var(--rosa-fundo); }
+  header { position: sticky; top: 0; z-index: 30; background: rgba(255,252,251,.86); backdrop-filter: saturate(1.4) blur(14px); -webkit-backdrop-filter: saturate(1.4) blur(14px); border-bottom: 1px solid rgba(31,34,36,.06); }
+  header .faixa { display: flex; align-items: center; gap: 28px; height: 76px; }
+  header .marca img { height: 46px; width: auto; }
+  header nav { display: flex; gap: 6px; margin-left: auto; }
+  header nav a { text-decoration: none; font-weight: 600; font-size: 15px; padding: 10px 14px; border-radius: 999px; color: var(--grafite-2); }
+  header nav a:hover { background: var(--rosa-3); color: var(--grafite); }
+  .acoes-topo { display: flex; gap: 10px; align-items: center; }
+  .botao-sacola { position: relative; background: var(--rosa-3); color: var(--grafite); box-shadow: inset 0 0 0 1.5px var(--rosa); padding: 10px 18px; }
+  .botao-sacola:hover { background: var(--rosa-2); }
+  .botao-sacola .conta { position: absolute; top: -5px; right: -5px; min-width: 22px; height: 22px; border-radius: 999px; background: var(--coral-forte); color: var(--branco);
+                         font-size: 12px; font-weight: 800; display: grid; place-items: center; padding: 0 6px; box-shadow: 0 0 0 2px var(--fundo); }
+  .botao-sacola .conta[hidden] { display: none; }
 
   /* abertura */
-  .abertura { background: repeating-linear-gradient(90deg, var(--rosa-claro) 0 72px, var(--rosa) 72px 144px); }
-  .abertura .faixa { display: grid; grid-template-columns: 1fr 1.1fr; align-items: center; gap: 40px; padding-top: 56px; padding-bottom: 56px; }
-  .abertura .logo { background: var(--branco); border-radius: 50%; aspect-ratio: 1; display: grid; place-items: center; width: min(100%, 400px); justify-self: center; box-shadow: var(--sombra); }
-  .abertura .logo img { width: 70%; }
-  .abertura .texto { background: rgba(255,255,255,.92); border-radius: var(--raio); padding: 32px; box-shadow: var(--sombra); }
-  .abertura h1 { font-size: clamp(30px, 4.4vw, 46px); }
-  .abertura p { font-size: 18px; margin: 14px 0 24px; color: #3a4046; }
-  .abertura .acoes { display: flex; flex-wrap: wrap; gap: 12px; }
-  .abertura .acoes .botao-claro { box-shadow: inset 0 0 0 2px var(--grafite); }
+  .abertura { background: var(--rosa); position: relative; overflow: hidden; }
+  .abertura::before { content: ""; position: absolute; inset: 0; background: repeating-linear-gradient(90deg, transparent 0 64px, rgba(255,255,255,.16) 64px 128px); pointer-events: none; }
+  .abertura .faixa { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); align-items: center; gap: clamp(24px, 4vw, 56px);
+                     padding-block: clamp(40px, 6vw, 80px) 0; }
+  .abertura .texto { padding-bottom: clamp(40px, 6vw, 80px); }
+  .estado { display: inline-flex; align-items: center; gap: 10px; background: var(--branco); border-radius: 999px; padding: 8px 16px 8px 12px; font-weight: 600; font-size: 15px; box-shadow: var(--sombra-p); }
+  .estado i { width: 10px; height: 10px; border-radius: 50%; background: var(--cinza); box-shadow: 0 0 0 4px rgba(107,118,128,.18); }
+  .estado.aberto i { background: #2FA36B; box-shadow: 0 0 0 4px rgba(47,163,107,.2); }
+  .abertura h1 { font-size: clamp(40px, 5.6vw, 72px); margin: 22px 0 20px; max-width: 13ch; }
+  .abertura .lead { font-size: clamp(17px, 1.5vw, 20px); color: var(--grafite-2); max-width: 46ch; }
+  .abertura .acoes { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 32px; }
+  .abertura .endereco { margin-top: 28px; display: flex; gap: 10px; align-items: center; color: var(--grafite-2); font-weight: 500; }
+  .abertura .endereco svg { width: 20px; height: 20px; flex: none; color: var(--coral-forte); }
+  .ilustra { align-self: end; }
+  .ilustra svg { display: block; width: 100%; height: auto; }
+
+  /* passos */
+  .passos { background: var(--branco); border-bottom: 1px solid var(--linha); }
+  .passos .faixa { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(16px, 3vw, 40px); padding-block: clamp(28px, 4vw, 44px); }
+  .passo { display: flex; gap: 16px; align-items: flex-start; }
+  .passo .ic { width: 52px; height: 52px; flex: none; border-radius: 16px; display: grid; place-items: center; }
+  .passo .ic svg { width: 26px; height: 26px; }
+  .passo b { display: block; font-family: var(--display); font-weight: 600; font-size: 20px; margin-bottom: 2px; }
+  .passo p { color: var(--cinza); font-size: 15px; line-height: 1.45; }
 
   /* natal */
-  .natal { background: var(--verde-fundo); border-bottom: 1px solid #d5efed; }
-  .natal .faixa { padding-top: 36px; padding-bottom: 36px; }
-  .natal h2 { font-size: 28px; }
-  .natal .sub { margin: 4px 0 18px; color: var(--cinza); }
-  .natal .cartoes { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 14px; }
-  .natal .cartao { background: var(--branco); border-radius: var(--raio); padding: 18px 20px; box-shadow: var(--sombra); border-top: 6px solid var(--verde); }
-  .natal .cartao b { display: block; font-size: 17px; }
-  .natal .cartao span { font: 600 22px Fredoka, sans-serif; }
+  .natal { background: var(--verde); position: relative; overflow: hidden; }
+  .natal::after { content: ""; position: absolute; right: -80px; top: -80px; width: 320px; height: 320px; border-radius: 50%; border: 40px solid rgba(255,255,255,.22); }
+  .natal .faixa { position: relative; z-index: 1; display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 2fr); gap: clamp(24px, 4vw, 56px); align-items: center; }
+  .natal h2 { font-size: clamp(32px, 4vw, 48px); }
+  .natal .sub { margin-top: 12px; color: var(--grafite-2); font-size: 17px; }
+  .natal .cartoes { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 14px; }
+  .natal .cartao { background: var(--branco); border-radius: var(--raio); padding: 20px; box-shadow: var(--sombra); display: flex; flex-direction: column; gap: 6px; }
+  .natal .cartao b { font-size: 17px; line-height: 1.3; }
+  .natal .cartao span { font: 600 26px var(--display); }
+  .natal .cartao .pedir { margin-top: auto; align-self: flex-start; display: inline-flex; align-items: center; gap: 6px; min-height: 40px; border: 0; cursor: pointer; font-weight: 700; font-size: 15px;
+                          background: var(--verde-3); border-radius: 999px; padding: 8px 16px; }
+  .natal .cartao .pedir:hover { background: var(--verde-2); }
 
   /* cardápio */
-  .cardapio { padding: 48px 0 24px; }
-  .cardapio .titulo { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 16px; margin-bottom: 18px; }
-  .cardapio h2.grande { font-size: 36px; }
-  .busca { position: relative; flex: 0 1 340px; }
-  .busca input { width: 100%; font: 600 16px Nunito, sans-serif; padding: 12px 16px 12px 42px; border-radius: 999px; border: 2px solid var(--gelo); outline: none; background: #fafbfc; }
-  .busca input:focus { border-color: var(--verde); background: var(--branco); }
-  .busca svg { position: absolute; left: 15px; top: 50%; transform: translateY(-50%); width: 18px; height: 18px; color: var(--cinza); }
-  .abas { position: sticky; top: 68px; z-index: 10; background: var(--branco); padding: 10px 0; display: flex; gap: 8px; overflow-x: auto; scrollbar-width: none; border-bottom: 1px solid #eef0f2; }
-  .abas::-webkit-scrollbar { display: none; }
-  .abas a { flex: none; text-decoration: none; font-weight: 700; font-size: 14px; padding: 8px 14px; border-radius: 999px; background: #f3f5f7; }
-  .abas a:hover { background: var(--rosa-claro); }
-  .abas a.ativa { background: var(--grafite); color: var(--branco); }
-  .grupo { padding-top: 34px; }
-  .grupo h3 { font-size: 26px; display: flex; align-items: center; gap: 12px; }
-  .grupo h3::before { content: ""; width: 14px; height: 14px; border-radius: 50%; background: var(--cor, var(--rosa)); flex: none; }
-  .grupo .nota { margin: 6px 0 0; color: var(--cinza); max-width: 760px; }
-  .lista { list-style: none; padding: 0; margin: 16px 0 0; display: grid; grid-template-columns: 1fr 1fr; column-gap: 48px; }
-  .lista li { display: flex; align-items: baseline; gap: 10px; padding: 11px 0; border-bottom: 1px dashed #dfe4e8; }
-  .lista .nome { font-weight: 700; }
-  .lista .pontos { flex: 1; }
-  .lista .preco { font-weight: 800; white-space: nowrap; font-variant-numeric: tabular-nums; }
-  .lista .preco small { font-weight: 600; color: var(--cinza); }
-  .lista .pedir { font-size: 13px; font-weight: 800; text-decoration: none; background: var(--verde-fundo); border-radius: 999px; padding: 3px 10px; white-space: nowrap; }
-  .lista .pedir:hover { background: var(--verde); }
-  .vazio { display: none; padding: 30px 0; color: var(--cinza); font-size: 17px; }
+  .cardapio .topo-sec { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 20px 32px; margin-bottom: 28px; }
+  .cardapio h2 { font-size: clamp(40px, 5vw, 64px); }
+  .cardapio .topo-sec p { color: var(--cinza); margin-top: 10px; max-width: 52ch; }
+  .busca { position: relative; flex: 0 1 380px; }
+  .busca input { width: 100%; min-height: 52px; font: 500 16px var(--texto); padding: 12px 18px 12px 48px; border-radius: 999px; border: 1.5px solid var(--linha); outline: none; background: var(--branco); box-shadow: var(--sombra-p); }
+  .busca input:focus { border-color: var(--verde-forte); }
+  .busca svg { position: absolute; left: 18px; top: 50%; transform: translateY(-50%); width: 20px; height: 20px; color: var(--cinza); }
+  .cardapio .corpo { display: grid; grid-template-columns: 240px minmax(0, 1fr); gap: clamp(24px, 4vw, 56px); align-items: start; }
+  .abas { position: sticky; top: 96px; display: flex; flex-direction: column; gap: 4px; }
+  .abas a { display: flex; align-items: center; gap: 12px; text-decoration: none; font-weight: 600; font-size: 15px; padding: 9px 12px; border-radius: 14px; color: var(--grafite-2); }
+  .abas a .ic { width: 34px; height: 34px; border-radius: 11px; display: grid; place-items: center; background: var(--cor-f, var(--rosa-3)); flex: none; }
+  .abas a .ic svg { width: 19px; height: 19px; }
+  .abas a .n { margin-left: auto; font-size: 13px; color: var(--cinza); font-weight: 600; }
+  .abas a:hover { background: var(--branco); }
+  .abas a.ativa { background: var(--branco); color: var(--grafite); box-shadow: var(--sombra-p); }
+  .grupo { background: var(--branco); border-radius: var(--raio); padding: clamp(20px, 3vw, 36px); box-shadow: var(--sombra); margin-bottom: 22px; }
+  .grupo .cab { display: flex; align-items: center; gap: 16px; }
+  .grupo .cab .ic { width: 52px; height: 52px; border-radius: 16px; display: grid; place-items: center; background: var(--cor-f); flex: none; }
+  .grupo .cab .ic svg { width: 26px; height: 26px; }
+  .grupo h3 { font-size: clamp(26px, 2.6vw, 34px); }
+  .grupo .cab small { display: block; color: var(--cinza); font-size: 14px; font-weight: 600; margin-top: 4px; }
+  .grupo .nota { margin-top: 16px; background: var(--creme-2); border-radius: var(--raio-p); padding: 12px 16px; color: var(--grafite-2); font-size: 15px; }
+  .lista { list-style: none; padding: 0; margin: 18px 0 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 40px; }
+  .lista li { display: flex; align-items: center; gap: 14px; padding: 13px 0; border-bottom: 1px solid var(--linha); }
+  .lista li[hidden] { display: none; }
+  .lista .it { flex: 1; }
+  .lista .nome { font-weight: 600; line-height: 1.3; display: block; }
+  .lista .un { font-size: 13px; color: var(--cinza); }
+  .lista .preco { font-weight: 700; white-space: nowrap; font-variant-numeric: tabular-nums; }
+  .lista .pedir { width: 40px; height: 40px; flex: none; border-radius: 50%; border: 0; cursor: pointer; background: var(--rosa-3); color: var(--grafite); display: grid; place-items: center;
+                  box-shadow: inset 0 0 0 1.5px var(--rosa); transition: background .15s, transform .15s; }
+  .lista .pedir svg { width: 18px; height: 18px; }
+  .lista .pedir:hover { background: var(--grafite); color: var(--branco); box-shadow: none; transform: scale(1.06); }
+  .vazio { display: none; padding: 40px; text-align: center; background: var(--branco); border-radius: var(--raio); color: var(--cinza); font-size: 17px; }
 
   /* encomendas */
-  .encomendas { background: repeating-linear-gradient(90deg, var(--verde-claro) 0 72px, var(--verde) 72px 144px); margin-top: 48px; }
-  .encomendas .faixa { padding-top: 56px; padding-bottom: 56px; }
-  .encomendas .caixa { background: var(--branco); border-radius: var(--raio); padding: 32px; box-shadow: var(--sombra); }
-  .encomendas h2 { font-size: 34px; }
-  .encomendas .intro { margin: 8px 0 22px; font-size: 18px; color: #3a4046; max-width: 720px; }
-  .regras { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 14px; margin-bottom: 26px; }
-  .regra { background: var(--rosa-fundo); border-radius: 14px; padding: 18px; }
-  .encomendas .caixa > .botao { margin: 0 8px 8px 0; }
-  .regra b { display: block; font: 600 20px Fredoka, sans-serif; margin-bottom: 4px; }
+  .encomendas { background: var(--grafite); color: var(--branco); position: relative; overflow: hidden; }
+  .encomendas::before { content: ""; position: absolute; inset: 0; background: repeating-linear-gradient(90deg, transparent 0 64px, rgba(255,255,255,.025) 64px 128px); }
+  .encomendas .faixa { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); gap: clamp(32px, 5vw, 72px); align-items: center; }
+  .encomendas h2 { font-size: clamp(40px, 5vw, 64px); color: var(--rosa); }
+  .encomendas .intro { margin: 20px 0 32px; font-size: 18px; color: rgba(255,255,255,.78); max-width: 44ch; }
+  .encomendas .acoes { display: flex; flex-wrap: wrap; gap: 12px; }
+  .encomendas .botao-zap { background: var(--rosa); color: var(--grafite); box-shadow: none; }
+  .encomendas .botao-zap:hover { background: var(--branco); }
+  .encomendas .botao-claro { background: transparent; color: var(--branco); box-shadow: inset 0 0 0 1.5px rgba(255,255,255,.35); }
+  .encomendas .botao-claro:hover { box-shadow: inset 0 0 0 1.5px var(--branco); }
+  .numeros { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+  .numero { background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.1); border-radius: var(--raio); padding: 24px; }
+  .numero b { display: block; font: 600 clamp(40px, 4.4vw, 56px)/1 var(--display); color: var(--verde); margin-bottom: 10px; }
+  .numero:nth-child(2) b, .numero:nth-child(3) b { color: var(--rosa); }
+  .numero span { color: rgba(255,255,255,.78); font-size: 15px; line-height: 1.45; display: block; }
 
   /* onde estamos */
-  .onde { padding: 56px 0; }
-  .onde .faixa { display: grid; grid-template-columns: 1fr 1.3fr; gap: 32px; align-items: stretch; }
-  .onde h2 { font-size: 34px; margin-bottom: 16px; }
-  .onde dl { margin: 0; display: grid; gap: 14px; }
-  .onde dt { font-weight: 800; font-size: 13px; text-transform: uppercase; letter-spacing: .06em; color: var(--cinza); }
-  .onde dd { margin: 2px 0 0; font-size: 17px; }
-  .onde .horario td { padding: 2px 16px 2px 0; }
-  .mapa { border-radius: var(--raio); overflow: hidden; min-height: 340px; background: var(--gelo); box-shadow: var(--sombra); }
-  .mapa iframe { width: 100%; height: 100%; min-height: 340px; border: 0; display: block; }
+  .onde .faixa { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr); gap: clamp(28px, 4vw, 56px); align-items: stretch; }
+  .onde h2 { font-size: clamp(40px, 5vw, 64px); margin-bottom: 28px; }
+  .info { display: grid; gap: 22px; }
+  .info .lin { display: flex; gap: 16px; }
+  .info .lin .ic { width: 44px; height: 44px; border-radius: 14px; background: var(--rosa-3); display: grid; place-items: center; flex: none; color: var(--coral-forte); }
+  .info .lin .ic svg { width: 21px; height: 21px; }
+  .info .lin small { display: block; font-size: 14px; color: var(--cinza); font-weight: 600; }
+  .info .lin b { font-weight: 600; font-size: 17px; }
+  .info a { text-decoration-color: var(--rosa-forte); text-underline-offset: 3px; }
+  .horario { border-collapse: collapse; margin-top: 4px; }
+  .horario td { padding: 4px 18px 4px 0; font-size: 16px; }
+  .horario tr.hoje td { font-weight: 700; }
+  .horario tr.hoje td:first-child::after { content: " · hoje"; color: var(--coral-forte); font-weight: 600; font-size: 14px; }
+  .mapa { border-radius: var(--raio); overflow: hidden; min-height: 400px; background: var(--rosa-3); box-shadow: var(--sombra); }
+  .mapa iframe { width: 100%; height: 100%; min-height: 400px; border: 0; display: block; }
 
-  footer { background: var(--grafite); color: #d8dde1; font-size: 14px; }
-  footer .faixa { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 28px; padding-top: 26px; padding-bottom: 26px; }
-  footer img { height: 40px; width: 40px; background: var(--branco); border-radius: 50%; padding: 5px; }
-  footer .aviso { margin-left: auto; }
+  footer { background: var(--rosa); color: var(--grafite); }
+  footer .faixa { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 20px 40px; align-items: center; padding-block: 36px; }
+  footer img { width: 64px; height: 64px; background: var(--branco); border-radius: 50%; padding: 9px; }
+  footer b { font-family: var(--display); font-weight: 600; font-size: 20px; display: block; }
+  footer p { font-size: 14px; color: var(--grafite-2); }
+  footer .aviso { text-align: right; }
 
-  /* sacola */
-  .botao-sacola { position: relative; background: var(--rosa-fundo); color: var(--grafite); padding: 10px 16px; }
-  .botao-sacola:hover { background: var(--rosa-claro); }
-  .botao-sacola .conta { position: absolute; top: -6px; right: -6px; min-width: 22px; height: 22px; border-radius: 999px; background: var(--coral); color: var(--grafite); font-size: 12px; display: grid; place-items: center; padding: 0 6px; }
-  .botao-sacola .conta[hidden] { display: none; }
-  .lista .pedir { border: 0; cursor: pointer; font: 800 13px Nunito, sans-serif; color: var(--grafite); }
-  .natal .cartao .pedir { margin-top: 10px; border: 0; cursor: pointer; font: 800 14px Nunito, sans-serif; background: var(--verde-fundo); border-radius: 999px; padding: 6px 14px; }
-  .natal .cartao .pedir:hover { background: var(--verde); }
-  dialog { border: 0; padding: 0; border-radius: var(--raio); box-shadow: 0 20px 60px rgba(31,34,36,.25); color: var(--grafite); width: min(520px, calc(100vw - 24px)); max-height: calc(100dvh - 24px); }
-  dialog::backdrop { background: rgba(31,34,36,.45); }
-  dialog.gaveta { margin: 0 0 0 auto; height: 100dvh; max-height: 100dvh; border-radius: var(--raio) 0 0 var(--raio); width: min(460px, 100vw); }
+  /* diálogos e sacola */
+  .lista .pedir, .natal .pedir { -webkit-tap-highlight-color: transparent; }
+  dialog { border: 0; padding: 0; border-radius: var(--raio); box-shadow: 0 30px 80px -20px rgba(31,34,36,.45); color: var(--grafite); background: var(--branco);
+           width: min(540px, calc(100vw - 24px)); max-height: calc(100dvh - 24px); }
+  dialog::backdrop { background: rgba(31,34,36,.5); backdrop-filter: blur(3px); }
+  dialog.gaveta { margin: 0 0 0 auto; height: 100dvh; max-height: 100dvh; border-radius: var(--raio) 0 0 var(--raio); width: min(480px, 100vw); }
   .dlg { display: flex; flex-direction: column; height: 100%; max-height: inherit; }
-  .dlg-topo { display: flex; align-items: center; gap: 12px; padding: 18px 22px; border-bottom: 1px solid #eef0f2; }
-  .dlg-topo h3 { font-size: 22px; flex: 1; }
-  .fechar { border: 0; background: #f3f5f7; width: 36px; height: 36px; border-radius: 50%; font-size: 20px; cursor: pointer; line-height: 1; }
-  .dlg-corpo { padding: 18px 22px; overflow-y: auto; flex: 1; }
-  .dlg-pe { padding: 16px 22px; border-top: 1px solid #eef0f2; display: grid; gap: 10px; }
-  .dlg-pe .botao { justify-content: center; }
-  .campo { display: grid; gap: 5px; margin-bottom: 14px; }
-  .campo > span { font-weight: 800; font-size: 14px; }
-  .campo small { color: var(--cinza); }
-  .campo input, .campo select, .campo textarea { font: 600 16px Nunito, sans-serif; padding: 10px 12px; border-radius: 12px; border: 2px solid var(--gelo); background: #fafbfc; width: 100%; color: var(--grafite); }
-  .campo input:focus, .campo select:focus, .campo textarea:focus { outline: none; border-color: var(--verde); background: var(--branco); }
-  .campo textarea { min-height: 70px; resize: vertical; }
-  .duas { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .dlg-topo { display: flex; align-items: center; gap: 12px; padding: 20px 24px; border-bottom: 1px solid var(--linha); }
+  .dlg-topo h3 { font-size: 24px; flex: 1; }
+  .fechar { border: 0; background: var(--rosa-3); width: 44px; height: 44px; border-radius: 50%; font-size: 22px; cursor: pointer; line-height: 1; }
+  .fechar:hover { background: var(--rosa-2); }
+  .dlg-corpo { padding: 20px 24px; overflow-y: auto; flex: 1; }
+  .dlg-pe { padding: 16px 24px 20px; border-top: 1px solid var(--linha); display: grid; gap: 10px; background: var(--fundo); }
+  .campo { display: grid; gap: 6px; margin-bottom: 16px; }
+  .campo > span { font-weight: 700; font-size: 15px; }
+  .campo small { color: var(--cinza); font-size: 14px; }
+  .campo input, .campo select, .campo textarea { font: 500 16px var(--texto); min-height: 48px; padding: 11px 14px; border-radius: var(--raio-p); border: 1.5px solid var(--linha); background: var(--branco); width: 100%; color: var(--grafite); }
+  .campo input:focus, .campo select:focus, .campo textarea:focus { outline: none; border-color: var(--verde-forte); box-shadow: 0 0 0 4px var(--verde-3); }
+  .campo textarea { min-height: 80px; resize: vertical; }
+  .duas { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
   .escolha { display: flex; gap: 8px; flex-wrap: wrap; }
-  .escolha label { flex: 1; min-width: 130px; border: 2px solid var(--gelo); border-radius: 12px; padding: 10px 12px; cursor: pointer; font-weight: 700; }
-  .escolha label:has(input:checked) { border-color: var(--grafite); background: var(--rosa-fundo); }
-  .escolha input { margin-right: 6px; }
-  .resumo-valor { background: var(--verde-fundo); border-radius: 12px; padding: 12px 14px; font-weight: 700; }
-  .erro { color: #b3261e; font-weight: 700; font-size: 14px; min-height: 1em; margin: 0; }
-  .sabor { display: grid; grid-template-columns: 1fr 92px 36px; gap: 8px; margin-bottom: 8px; }
-  .sabor select, .sabor input { font: 600 15px Nunito, sans-serif; padding: 9px 10px; border-radius: 12px; border: 2px solid var(--gelo); }
-  .sabor button, .menos-mais button { border: 0; background: #f3f5f7; border-radius: 10px; cursor: pointer; font-size: 18px; font-weight: 800; }
-  .link { background: none; border: 0; padding: 0; font: 800 14px Nunito, sans-serif; text-decoration: underline; cursor: pointer; color: var(--grafite); }
-  .item-sacola { padding: 12px 0; border-bottom: 1px dashed #dfe4e8; display: grid; grid-template-columns: 1fr auto; gap: 4px 12px; }
+  .escolha label { flex: 1; min-width: 120px; min-height: 48px; display: flex; align-items: center; border: 1.5px solid var(--linha); border-radius: var(--raio-p); padding: 10px 14px; cursor: pointer; font-weight: 600; }
+  .escolha label:has(input:checked) { border-color: var(--grafite); background: var(--rosa-3); }
+  .escolha input { margin: 0 8px 0 0; accent-color: var(--grafite); }
+  .resumo-valor { background: var(--verde-3); border-radius: var(--raio-p); padding: 14px 16px; font-weight: 700; }
+  .resumo-valor small { font-weight: 500; color: var(--grafite-2); }
+  .erro { color: #B3261E; font-weight: 600; font-size: 14px; min-height: 1em; margin: 0; }
+  .sabor { display: grid; grid-template-columns: minmax(0, 1fr) 96px 44px; gap: 8px; margin-bottom: 8px; }
+  .sabor select, .sabor input { font: 500 16px var(--texto); min-height: 48px; padding: 9px 12px; border-radius: var(--raio-p); border: 1.5px solid var(--linha); }
+  .sabor button, .menos-mais button { border: 0; background: var(--rosa-3); border-radius: 12px; cursor: pointer; font-size: 18px; font-weight: 800; }
+  .link { background: none; border: 0; padding: 6px 0; font-weight: 700; font-size: 15px; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; color: var(--grafite); }
+  .item-sacola { padding: 14px 0; border-bottom: 1px solid var(--linha); display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 6px 12px; align-items: center; }
   .item-sacola .det { grid-column: 1 / -1; color: var(--cinza); font-size: 14px; }
-  .item-sacola .val { font-weight: 800; white-space: nowrap; }
+  .item-sacola .val { font-weight: 700; white-space: nowrap; }
   .menos-mais { display: flex; align-items: center; gap: 8px; }
-  .menos-mais button { width: 32px; height: 32px; }
-  .menos-mais b { min-width: 52px; text-align: center; }
-  .sacola-vazia { color: var(--cinza); text-align: center; padding: 40px 0; }
-  .aviso-sacola { position: fixed; left: 50%; bottom: 20px; transform: translateX(-50%) translateY(120px); background: var(--grafite); color: var(--branco); padding: 12px 18px; border-radius: 999px; font-weight: 700; z-index: 60; transition: transform .25s; display: flex; gap: 14px; align-items: center; max-width: calc(100vw - 24px); }
+  .menos-mais button { width: 40px; height: 40px; }
+  .menos-mais b { min-width: 56px; text-align: center; }
+  .sacola-vazia { color: var(--cinza); text-align: center; padding: 48px 0; }
+  .aviso-sacola { position: fixed; left: 50%; bottom: max(20px, env(safe-area-inset-bottom)); transform: translateX(-50%) translateY(140px); background: var(--grafite); color: var(--branco);
+                  padding: 10px 10px 10px 20px; border-radius: 999px; font-weight: 600; z-index: 60; transition: transform .3s cubic-bezier(.2,.9,.3,1.2); display: flex; gap: 14px; align-items: center;
+                  max-width: calc(100vw - 24px); box-shadow: 0 16px 40px -12px rgba(31,34,36,.6); }
   .aviso-sacola.mostra { transform: translateX(-50%) translateY(0); }
-  .aviso-sacola button { background: var(--rosa); border: 0; border-radius: 999px; padding: 6px 12px; font: 800 14px Nunito, sans-serif; cursor: pointer; }
+  .aviso-sacola button { background: var(--rosa); border: 0; border-radius: 999px; min-height: 40px; padding: 8px 16px; font-weight: 700; font-size: 14px; cursor: pointer; white-space: nowrap; }
 
-  .flutuante { display: none; }
-
-  @media (max-width: 860px) {
+  @media (max-width: 1000px) {
     header nav { display: none; }
-    header .botao-sacola { margin-left: auto; }
-    header .botao-zap { padding: 9px 14px; }
-    .abertura .faixa { grid-template-columns: 1fr; gap: 24px; padding-top: 32px; padding-bottom: 32px; }
-    .abertura .logo { width: 240px; }
-    .abertura .texto { padding: 24px; }
-    .lista { grid-template-columns: 1fr; }
-    .onde .faixa { grid-template-columns: 1fr; }
-    .encomendas .caixa { padding: 24px; }
-    footer .aviso { margin-left: 0; }
+    .acoes-topo { margin-left: auto; }
+    .cardapio .corpo { grid-template-columns: minmax(0, 1fr); }
+    .abas { top: 76px; z-index: 20; flex-direction: row; overflow-x: auto; scrollbar-width: none; background: var(--fundo); margin-inline: calc(-1 * var(--gutter)); padding: 10px var(--gutter); border-bottom: 1px solid var(--linha); }
+    .abas::-webkit-scrollbar { display: none; }
+    .abas a { flex: none; padding: 6px 14px 6px 6px; border-radius: 999px; background: var(--branco); box-shadow: inset 0 0 0 1px var(--linha); }
+    .abas a .ic { width: 30px; height: 30px; border-radius: 50%; }
+    .abas a .n { display: none; }
+    .abas a.ativa { background: var(--grafite); color: var(--branco); box-shadow: none; }
+    .natal .faixa, .encomendas .faixa, .onde .faixa { grid-template-columns: minmax(0, 1fr); }
   }
-  @media (max-width: 480px) {
-    header .botao-zap span, header .botao-sacola .rotulo { display: none; }
-    header .faixa { gap: 10px; }
-    .duas { grid-template-columns: 1fr; gap: 0; }
-    .cardapio h2.grande { font-size: 30px; }
-    .busca { flex-basis: 100%; }
+  @media (max-width: 760px) {
+    header .faixa { height: 66px; gap: 12px; }
+    header .marca img { height: 38px; }
+    .abas { top: 66px; }
+    html { scroll-padding-top: 130px; }
+    .botao-sacola .rotulo, .botao-zap.topo .rotulo { display: none; }
+    .botao-sacola, .botao-zap.topo { padding: 10px 14px; }
+    .abertura .faixa { grid-template-columns: minmax(0, 1fr); padding-top: 28px; }
+    .abertura .texto { padding-bottom: 0; }
+    .ilustra { margin-inline: calc(-1 * var(--gutter)); }
+    .passos .faixa { grid-template-columns: minmax(0, 1fr); gap: 18px; }
+    .lista { grid-template-columns: minmax(0, 1fr); }
+    .numeros { gap: 10px; }
+    .numero { padding: 18px; }
+    footer .faixa { grid-template-columns: auto minmax(0, 1fr); }
+    footer .aviso { grid-column: 1 / -1; text-align: left; }
+    .duas { grid-template-columns: minmax(0, 1fr); gap: 0; }
   }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { transition: none !important; } }
 </style>
 </head>
 <body>
@@ -242,81 +313,193 @@
       <a href="#encomendas">Encomendas</a>
       <a href="#onde">Onde estamos</a>
     </nav>
-    <button class="botao botao-sacola" id="abrir-sacola" type="button" aria-label="Minha encomenda">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 8h14l-1.2 11.2a2 2 0 0 1-2 1.8H8.2a2 2 0 0 1-2-1.8L5 8Z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>
-      <span class="rotulo">Encomenda</span>
-      <span class="conta" id="conta-sacola" hidden>0</span>
-    </button>
-    <a class="botao botao-zap" data-zap="Olá! Vim pelo site da Bruna Cruz." target="_blank" rel="noopener">
-      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.8-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.4.1-.7.3-.2.3-.9.9-.9 2.2s.9 2.5 1 2.7c.1.2 1.8 2.8 4.4 3.9 1.6.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3Z"/></svg>
-      <span>Fale no WhatsApp</span>
-    </a>
+    <div class="acoes-topo">
+      <button class="botao botao-sacola" id="abrir-sacola" type="button" aria-label="Minha encomenda">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 8h14l-1.2 11.2a2 2 0 0 1-2 1.8H8.2a2 2 0 0 1-2-1.8L5 8Z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>
+        <span class="rotulo">Minha encomenda</span>
+        <span class="conta" id="conta-sacola" hidden>0</span>
+      </button>
+      <a class="botao botao-zap topo" data-zap="Olá! Vim pelo site da Bruna Cruz." target="_blank" rel="noopener" aria-label="Falar no WhatsApp">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.8-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.4.1-.7.3-.2.3-.9.9-.9 2.2s.9 2.5 1 2.7c.1.2 1.8 2.8 4.4 3.9 1.6.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3Z"/></svg>
+        <span class="rotulo">WhatsApp</span>
+      </a>
+    </div>
   </div>
 </header>
 
 <main id="topo">
   <section class="abertura">
     <div class="faixa">
-      <div class="logo"><img src="img/vertical-cor.png" alt="" width="600" height="650"></div>
       <div class="texto">
-        <h1>Pães, salgados, doces e bolos no Jardim Alvorada, em Londrina</h1>
-        <p>Veja o cardápio com os preços do balcão, monte a sua encomenda aqui mesmo e mande pronta pelo WhatsApp.</p>
+        <span class="estado" id="estado"><i></i><span>Segunda a sábado, 6h30 às 19h30</span></span>
+        <h1>Padaria e confeitaria no Jardim Alvorada</h1>
+        <p class="lead">Pães, salgados, doces e bolos com os preços do balcão. Monte a sua encomenda aqui e envie pronta pelo WhatsApp.</p>
         <div class="acoes">
           <a class="botao botao-zap" href="#cardapio">Ver o cardápio</a>
-          <a class="botao botao-claro" href="#encomendas">Como encomendar</a>
+          <a class="botao botao-claro" href="#encomendas">Encomendas para festas</a>
         </div>
+        <p class="endereco"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-5.6-7-11a7 7 0 0 1 14 0c0 5.4-7 11-7 11Z"/><circle cx="12" cy="10" r="2.6"/></svg>Rua Quatá, 845 · Jardim Alvorada · Londrina</p>
+      </div>
+      <div class="ilustra" aria-hidden="true">
+        <svg viewBox="0 0 640 540" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="g-crosta" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#EDB879"/><stop offset="1" stop-color="#B8733A"/></linearGradient>
+            <linearGradient id="g-rosca" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F0C189"/><stop offset="1" stop-color="#C98444"/></linearGradient>
+            <linearGradient id="g-arco" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8FE3DF"/><stop offset="1" stop-color="#6BDAD5"/></linearGradient>
+            <clipPath id="c-base"><rect x="178" y="300" width="244" height="104" rx="16"/></clipPath>
+            <clipPath id="c-topo"><rect x="226" y="214" width="148" height="88" rx="14"/></clipPath>
+            <clipPath id="c-xic"><path d="M432 372h76v26a38 30 0 0 1-76 0Z"/></clipPath>
+          </defs>
+          <!-- vitrine: arco verde-água ao fundo -->
+          <path d="M70 540V250A250 250 0 0 1 570 250V540Z" fill="url(#g-arco)"/>
+          <path d="M112 540V258A208 208 0 0 1 528 258V540Z" fill="#A9E8E4" opacity=".55"/>
+          <circle cx="470" cy="120" r="5" fill="#fff" opacity=".8"/><circle cx="150" cy="170" r="4" fill="#fff" opacity=".7"/><circle cx="520" cy="200" r="3" fill="#fff" opacity=".7"/>
+          <path d="M175 110c0-14 22-14 22 0s-30 16-30-2 36-22 38 2" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity=".75"/>
+          <!-- balcão -->
+          <rect x="-10" y="430" width="660" height="22" rx="6" fill="#FFF8E2"/>
+          <rect x="-10" y="452" width="660" height="100" fill="#F1E6B2"/>
+          <rect x="-10" y="452" width="660" height="8" fill="#E4D592"/>
+          <!-- sombras no balcão -->
+          <ellipse cx="300" cy="438" rx="120" ry="9" fill="#1F2224" opacity=".12"/>
+          <ellipse cx="108" cy="440" rx="78" ry="8" fill="#1F2224" opacity=".12"/>
+          <ellipse cx="478" cy="440" rx="62" ry="7" fill="#1F2224" opacity=".12"/>
+          <ellipse cx="598" cy="440" rx="80" ry="9" fill="#1F2224" opacity=".12"/>
+          <!-- prato da rosca -->
+          <ellipse cx="108" cy="430" rx="78" ry="12" fill="#fff"/>
+          <ellipse cx="108" cy="428" rx="60" ry="8" fill="#F4F1F1"/>
+          <!-- rosca (a espiral da marca) -->
+          <g transform="translate(108 396) scale(1 .78)">
+            <circle r="50" fill="url(#g-rosca)"/>
+            <path d="M0 0m-5 0a5 5 0 1 1 10 0a11 11 0 1 1-22 0a17 17 0 1 1 34 0a24 24 0 1 1-48 0a31 31 0 1 1 62 0" fill="none" stroke="#A9682F" stroke-width="5" stroke-linecap="round"/>
+            <path d="M-34-18c14-10 30-12 46-4M-40 8c20 6 44 4 70-8M-20 30c14 2 30-2 42-10" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" opacity=".9"/>
+          </g>
+          <!-- boleira -->
+          <ellipse cx="300" cy="433" rx="58" ry="9" fill="#fff"/>
+          <rect x="286" y="404" width="28" height="30" fill="#fff"/>
+          <rect x="304" y="404" width="10" height="30" fill="#E8ECEF"/>
+          <ellipse cx="300" cy="404" rx="134" ry="15" fill="#fff"/>
+          <ellipse cx="300" cy="408" rx="134" ry="11" fill="#E8ECEF" opacity=".7"/>
+          <!-- bolo: andar de baixo -->
+          <g clip-path="url(#c-base)">
+            <rect x="178" y="300" width="244" height="104" fill="#F9EBCF"/>
+            <rect x="372" y="300" width="50" height="104" fill="#EBD5AA"/>
+            <rect x="178" y="352" width="244" height="10" fill="#F2C6CE"/>
+            <rect x="178" y="300" width="244" height="30" fill="#F2C6CE"/>
+            <rect x="372" y="300" width="50" height="30" fill="#E7A3B1"/>
+          </g>
+          <g fill="#F2C6CE">
+            <rect x="192" y="318" width="16" height="30" rx="8"/><rect x="222" y="318" width="16" height="20" rx="8"/><rect x="252" y="318" width="16" height="36" rx="8"/>
+            <rect x="284" y="318" width="16" height="24" rx="8"/><rect x="316" y="318" width="16" height="32" rx="8"/><rect x="348" y="318" width="16" height="18" rx="8"/>
+          </g>
+          <g fill="#E7A3B1"><rect x="380" y="318" width="16" height="28" rx="8"/><rect x="404" y="318" width="14" height="20" rx="7"/></g>
+          <!-- bolo: andar de cima -->
+          <g clip-path="url(#c-topo)">
+            <rect x="226" y="214" width="148" height="88" fill="#F9EBCF"/>
+            <rect x="342" y="214" width="32" height="88" fill="#EBD5AA"/>
+            <rect x="226" y="214" width="148" height="26" fill="#F2C6CE"/>
+            <rect x="342" y="214" width="32" height="26" fill="#E7A3B1"/>
+            <rect x="226" y="262" width="148" height="8" fill="#F2C6CE"/>
+          </g>
+          <g fill="#F2C6CE"><rect x="238" y="230" width="14" height="26" rx="7"/><rect x="264" y="230" width="14" height="16" rx="7"/><rect x="290" y="230" width="14" height="30" rx="7"/><rect x="316" y="230" width="14" height="20" rx="7"/></g>
+          <rect x="348" y="230" width="14" height="24" rx="7" fill="#E7A3B1"/>
+          <!-- confeitos -->
+          <g stroke-linecap="round" stroke-width="5">
+            <path d="M246 222l8-3" stroke="#6BDAD5"/><path d="M276 226l7 3" stroke="#fff"/><path d="M330 220l8-2" stroke="#F1E6B2"/>
+            <path d="M206 310l8-3" stroke="#6BDAD5"/><path d="M240 306l7 3" stroke="#F1E6B2"/><path d="M300 310l8-2" stroke="#fff"/><path d="M350 306l7 3" stroke="#6BDAD5"/><path d="M392 310l6-3" stroke="#F1E6B2"/>
+          </g>
+          <!-- cereja -->
+          <path d="M300 196c2-14 10-24 22-30" fill="none" stroke="#5C7A3A" stroke-width="4" stroke-linecap="round"/>
+          <circle cx="300" cy="200" r="16" fill="#E0604F"/>
+          <path d="M300 200a16 16 0 0 0 14-8a16 16 0 0 1-14 24a16 16 0 0 1-16-16z" fill="#C14A3A" opacity=".55"/>
+          <circle cx="294" cy="194" r="4.5" fill="#fff" opacity=".75"/>
+          <!-- xícara -->
+          <ellipse cx="470" cy="434" rx="56" ry="10" fill="#fff"/>
+          <ellipse cx="470" cy="432" rx="40" ry="6" fill="#EEF1F3"/>
+          <path d="M508 382c22-4 30 26 6 30" fill="none" stroke="#fff" stroke-width="9" stroke-linecap="round"/>
+          <g clip-path="url(#c-xic)">
+            <rect x="432" y="372" width="76" height="70" fill="#fff"/>
+            <rect x="486" y="372" width="22" height="70" fill="#E8ECEF"/>
+            <rect x="432" y="386" width="76" height="10" fill="#6BDAD5"/>
+          </g>
+          <ellipse cx="470" cy="372" rx="38" ry="7" fill="#fff"/>
+          <ellipse cx="470" cy="373" rx="32" ry="5" fill="#7A4B2A"/>
+          <path d="M458 356c-8-10 8-14 0-26M476 352c-8-10 8-14 0-26" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" opacity=".85"/>
+          <!-- pão caseiro -->
+          <path d="M528 432C520 352 668 340 676 432Z" fill="url(#g-crosta)"/>
+          <path d="M600 352c40 4 70 30 76 80h-34c-2-40-20-66-42-80Z" fill="#A0622F" opacity=".35"/>
+          <path d="M556 392q12-12 28-8M588 376q12-10 28-6M622 372q12-8 26-2" fill="none" stroke="#F6D7A6" stroke-width="6" stroke-linecap="round"/>
+        </svg>
       </div>
     </div>
   </section>
 
-  <section class="natal" id="natal" hidden>
+  <section class="passos" aria-label="Como encomendar">
     <div class="faixa">
-      <h2>Especial de Natal</h2>
-      <p class="sub">Chocotones e cookies da casa, enquanto durarem.</p>
+      <div class="passo"><span class="ic" style="background:var(--rosa-3);color:var(--coral-forte)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 8h14l-1.2 11.2a2 2 0 0 1-2 1.8H8.2a2 2 0 0 1-2-1.8L5 8Z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/><path d="M12 12v5M9.5 14.5h5"/></svg></span>
+        <div><b>Escolha no cardápio</b><p>Toque no + dos itens. Bolo de festa e cento pedem os detalhes.</p></div></div>
+      <div class="passo"><span class="ic" style="background:var(--verde-3);color:var(--verde-forte)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="15" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/><path d="M12 13.5v2.5l1.6 1"/></svg></span>
+        <div><b>Diga quando e como</b><p>Retirada na loja ou entrega, com 24 horas de antecedência.</p></div></div>
+      <div class="passo"><span class="ic" style="background:var(--creme-2);color:#9A8524"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8.5 8.5 0 0 1-12.6 7.4L3.5 20.5l1.1-4.6A8.5 8.5 0 1 1 21 12Z"/><path d="m8.5 12 2.3 2.3 4.7-4.6"/></svg></span>
+        <div><b>Envie pelo WhatsApp</b><p>A encomenda chega escrita na loja, e a gente confirma com você.</p></div></div>
+    </div>
+  </section>
+
+  <section class="natal band" id="natal" hidden>
+    <div class="faixa">
+      <div>
+        <h2>Especial de Natal</h2>
+        <p class="sub">Chocotones e cookies da casa, enquanto durarem.</p>
+      </div>
       <div class="cartoes"></div>
     </div>
   </section>
 
-  <section class="cardapio" id="cardapio">
+  <section class="cardapio band" id="cardapio">
     <div class="faixa">
-      <div class="titulo">
-        <h2 class="grande">Cardápio</h2>
+      <div class="topo-sec">
+        <div>
+          <h2>Cardápio</h2>
+          <p id="aviso-precos">Preços do balcão.</p>
+        </div>
         <label class="busca">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
           <input type="search" id="busca" placeholder="Procurar: coxinha, ninho, pão de queijo…" aria-label="Procurar no cardápio">
         </label>
       </div>
-      <nav class="abas" id="abas" aria-label="Categorias do cardápio"></nav>
-      <div id="grupos"></div>
-      <p class="vazio" id="vazio">Não achamos esse item no cardápio. Pergunte pelo WhatsApp: a vitrine muda todo dia.</p>
-    </div>
-  </section>
-
-  <section class="encomendas" id="encomendas">
-    <div class="faixa">
-      <div class="caixa">
-        <h2>Encomendas</h2>
-        <p class="intro">Bolos de festa, centos de salgados e de doces, tortas, kits e tudo o que está no cardápio. Toque em <b>Adicionar</b> nos itens, escolha a data e envie: a encomenda chega pronta no nosso WhatsApp, e a gente confirma com você.</p>
-        <div class="regras">
-          <div class="regra"><b>24 horas antes</b>Encomende com pelo menos um dia de antecedência.</div>
-          <div class="regra"><b>Bolo de festa</b>Preço por kg. Conte 100 g por pessoa: para 20 pessoas, um bolo de 2 kg.</div>
-          <div class="regra"><b>Centos</b>A partir de 50 unidades, com até 4 sabores (no mínimo 25 de cada).</div>
-          <div class="regra"><b>Sinal</b>Encomendas acima de R$&nbsp;250 têm entrada de 30%.</div>
+      <div class="corpo">
+        <nav class="abas" id="abas" aria-label="Categorias do cardápio"></nav>
+        <div>
+          <div id="grupos"></div>
+          <p class="vazio" id="vazio">Não achamos esse item. Pergunte pelo WhatsApp: a vitrine muda todo dia.</p>
         </div>
-        <a class="botao botao-zap" href="#cardapio">Montar minha encomenda</a>
-        <a class="botao botao-claro" data-zap="Olá! Quero fazer uma encomenda na Bruna Cruz." target="_blank" rel="noopener">
-          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Z"/></svg>
-          Tirar dúvidas no WhatsApp
-        </a>
       </div>
     </div>
   </section>
 
-  <section class="onde" id="onde">
+  <section class="encomendas band" id="encomendas">
     <div class="faixa">
       <div>
-        <h2>Onde estamos</h2>
-        <dl id="dados-loja"></dl>
+        <h2>Encomendas para a sua festa</h2>
+        <p class="intro">Bolos de festa por quilo, centos de salgados e de doces, tortas e kits. Monte tudo no cardápio, escolha o dia e envie: a encomenda chega pronta no nosso WhatsApp.</p>
+        <div class="acoes">
+          <a class="botao botao-zap" href="#cat-bolos-festa">Ver bolos de festa</a>
+          <a class="botao botao-claro" data-zap="Olá! Quero tirar uma dúvida sobre encomendas na Bruna Cruz." target="_blank" rel="noopener">Tirar dúvidas</a>
+        </div>
+      </div>
+      <div class="numeros">
+        <div class="numero"><b>24 h</b><span>de antecedência para toda encomenda</span></div>
+        <div class="numero"><b>100 g</b><span>de bolo por pessoa: festa de 20 pessoas pede 2 kg</span></div>
+        <div class="numero"><b>50 un</b><span>no mínimo por cento, até 4 sabores com 25 de cada</span></div>
+        <div class="numero"><b>30%</b><span>de entrada nas encomendas acima de R$ 250</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="onde band" id="onde">
+    <div class="faixa">
+      <div>
+        <h2>Venha nos visitar</h2>
+        <div class="info" id="dados-loja"></div>
       </div>
       <div class="mapa" id="mapa"></div>
     </div>
@@ -326,8 +509,11 @@
 <footer>
   <div class="faixa">
     <img src="img/monograma-cor.png" alt="">
-    <span>Bruna Cruz Panificadora &amp; Confeitaria</span>
-    <span class="aviso" id="aviso"></span>
+    <div>
+      <b>Bruna Cruz Panificadora &amp; Confeitaria</b>
+      <p>Rua Quatá, 845 · Jardim Alvorada · Londrina - PR · (43) 3327-3255</p>
+    </div>
+    <p class="aviso" id="aviso"></p>
   </div>
 </footer>
 
@@ -352,8 +538,8 @@
       <form id="passo-dados" hidden novalidate>
         <button class="link" type="button" id="voltar-itens">← Voltar aos itens</button>
         <div style="height:14px"></div>
-        <label class="campo"><span>Seu nome</span><input name="nome" autocomplete="name" required></label>
-        <label class="campo"><span>Seu telefone (WhatsApp)</span><input name="fone" type="tel" inputmode="tel" autocomplete="tel" placeholder="(43) 9 0000-0000" required></label>
+        <label class="campo"><span>Seu nome</span><input id="f-nome" name="nome" autocomplete="name" required></label>
+        <label class="campo"><span>Seu telefone (WhatsApp)</span><input id="f-fone" name="fone" type="tel" inputmode="tel" autocomplete="tel" placeholder="(43) 9 0000-0000" required></label>
         <div class="campo"><span>Como você quer receber?</span>
           <div class="escolha">
             <label><input type="radio" name="receber" value="retirada" checked>Retirar na loja</label>
@@ -362,19 +548,19 @@
           <small id="info-receber"></small>
         </div>
         <div id="campos-entrega" hidden>
-          <label class="campo"><span>Endereço (rua e número)</span><input name="endereco" autocomplete="street-address"></label>
+          <label class="campo"><span>Endereço (rua e número)</span><input id="f-endereco" name="endereco" autocomplete="street-address"></label>
           <div class="duas">
-            <label class="campo"><span>Bairro</span><input name="bairro"></label>
-            <label class="campo"><span>Complemento</span><input name="complemento" placeholder="opcional"></label>
+            <label class="campo"><span>Bairro</span><input id="f-bairro" name="bairro"></label>
+            <label class="campo"><span>Complemento</span><input id="f-complemento" name="complemento" placeholder="opcional"></label>
           </div>
           <div class="duas">
-            <label class="campo"><span>Quem vai receber</span><input name="recebe"></label>
-            <label class="campo"><span>Telefone de quem recebe</span><input name="fone_recebe" type="tel" inputmode="tel"></label>
+            <label class="campo"><span>Quem vai receber</span><input id="f-recebe" name="recebe"></label>
+            <label class="campo"><span>Telefone de quem recebe</span><input id="f-fone-recebe" name="fone_recebe" type="tel" inputmode="tel"></label>
           </div>
         </div>
         <div class="duas">
-          <label class="campo"><span>Para que dia?</span><input name="data" type="date" required></label>
-          <label class="campo"><span>Horário</span><select name="hora" required></select></label>
+          <label class="campo"><span>Para que dia?</span><input id="f-data" name="data" type="date" required></label>
+          <label class="campo"><span>Horário</span><select id="f-hora" name="hora" required></select></label>
         </div>
         <p class="campo"><small>Pedimos pelo menos 24 horas de antecedência. Segunda a sábado, 6h30 às 19h30; domingo, 7h às 12h.</small></p>
         <div class="campo"><span>Forma de pagamento</span>
@@ -384,12 +570,12 @@
             <label><input type="radio" name="pagamento" value="Dinheiro">Dinheiro</label>
           </div>
         </div>
-        <label class="campo"><span>Observações</span><textarea name="obs" placeholder="opcional"></textarea></label>
+        <label class="campo"><span>Observações</span><textarea id="f-obs" name="obs" placeholder="opcional"></textarea></label>
       </form>
       <div id="passo-enviado" hidden>
-        <h3 style="font-size:24px;margin-bottom:8px">Quase lá!</h3>
+        <h3 style="font-size:26px;margin-bottom:10px">Quase lá!</h3>
         <p>Abrimos o WhatsApp da Bruna Cruz com a sua encomenda escrita. <b>Toque em enviar lá no WhatsApp</b>: a encomenda só vale depois que a gente responder confirmando.</p>
-        <p>Se o WhatsApp não abriu, <a id="link-reenviar" target="_blank" rel="noopener"><b>toque aqui</b></a>.</p>
+        <p style="margin-top:10px">Se o WhatsApp não abriu, <a id="link-reenviar" target="_blank" rel="noopener"><b>toque aqui</b></a>.</p>
       </div>
     </div>
     <div class="dlg-pe" id="sacola-pe"></div>
@@ -403,50 +589,88 @@
 (function () {
   const D = window.CARDAPIO;
   const loja = D.loja;
+  const IC = {
+    natal: '<path d="m12 3 2.6 5.6 6 .7-4.5 4.1 1.2 6L12 16.6l-5.3 2.8 1.2-6-4.5-4.1 6-.7Z"/>',
+    paes: '<path d="M4 13.5a8 6.5 0 0 1 16 0V18a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 4 18Z"/><path d="m9 10 1 3M13.5 9.5l1 3"/>',
+    'paes-doces': '<path d="M3 15c1.5-6 16.5-6 18 0-1.8 1.2-3.6 1.2-5 0-1.3 1.8-4.7 1.8-6 0-1.4 1.2-3.2 1.2-5 0Z"/><path d="M9 11.5 10 15M15 11.5 14 15"/>',
+    salgados: '<path d="M12 3c3.2 4.2 7 8 7 12a7 5.5 0 0 1-14 0c0-4 3.8-7.8 7-12Z"/><path d="M8.5 15.5c1 1.2 2.2 1.6 3.5 1.6"/>',
+    lanches: '<path d="M5 9h11v5a5 5 0 0 1-5 5h-1a5 5 0 0 1-5-5Z"/><path d="M16 10.5h1.5a2.3 2.3 0 0 1 0 4.6H16M8.5 3.5c0 1.5 1 1.5 1 3M12 3.5c0 1.5 1 1.5 1 3"/>',
+    doces: '<circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="2.8"/><path d="M7.5 8.5l1 .6M15.5 7.5l-.6 1M16.5 14.5l-1-.4M8.5 15.8l.8-.8"/>',
+    sobremesas: '<path d="M5.5 19 7.5 10h9l2 9Z"/><path d="M7.5 10c1-2.6 8-2.6 9 0M4 19h16"/>',
+    bolos: '<path d="M4 18 20 10.5V18Z"/><path d="M4 18h16v2.5H4ZM12 14.2v3.8"/>',
+    'bolos-festa': '<path d="M5 20h14v-6H5ZM7 14v-4h10v4M12 10V7.5"/><circle cx="12" cy="5.5" r="1.6"/>',
+    festas: '<path d="M12 3a5 6 0 0 1 0 12 5 6 0 0 1 0-12Z"/><path d="m11 15-.6 1.6h3.2L13 15M12 16.6c0 2-2 2.2-2 4.4"/>',
+  };
+  const icone = (id) => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${IC[id] || IC.paes}</svg>`;
   const CATS = [
-    { id: 'natal',       nome: 'Natal',                 cor: 'var(--verde)' },
-    { id: 'paes',        nome: 'Pães',                  cor: 'var(--creme)' },
-    { id: 'paes-doces',  nome: 'Pães doces e roscas',   cor: 'var(--coral)' },
-    { id: 'salgados',    nome: 'Salgados',              cor: 'var(--coral)' },
-    { id: 'lanches',     nome: 'Lanches e cafeteria',   cor: 'var(--cinza)' },
-    { id: 'doces',       nome: 'Doces',                 cor: 'var(--rosa)' },
-    { id: 'sobremesas',  nome: 'Sobremesas e tortas',   cor: 'var(--rosa)' },
-    { id: 'bolos',       nome: 'Bolos',                 cor: 'var(--verde)' },
-    { id: 'bolos-festa', nome: 'Bolos de festa',        cor: 'var(--verde)', encomenda: true, prefixo: 'Bolo ',
-      nota: 'Sob encomenda, com 24 h de antecedência. Preço por kg; conte 100 g por pessoa.' },
-    { id: 'festas',      nome: 'Para festas',           cor: 'var(--creme)', encomenda: true,
+    { id: 'natal',       nome: 'Natal',                 f: 'var(--verde-3)',  t: 'var(--verde-forte)' },
+    { id: 'paes',        nome: 'Pães',                  f: 'var(--creme-2)',  t: '#9A7424' },
+    { id: 'paes-doces',  nome: 'Pães doces e roscas',   f: '#FDEDE9',         t: 'var(--coral-forte)' },
+    { id: 'salgados',    nome: 'Salgados',              f: '#FDEDE9',         t: 'var(--coral-forte)' },
+    { id: 'lanches',     nome: 'Lanches e cafeteria',   f: '#EEF1F3',         t: 'var(--grafite-2)' },
+    { id: 'doces',       nome: 'Doces',                 f: 'var(--rosa-3)',   t: '#C2566E' },
+    { id: 'sobremesas',  nome: 'Sobremesas e tortas',   f: 'var(--rosa-3)',   t: '#C2566E' },
+    { id: 'bolos',       nome: 'Bolos',                 f: 'var(--verde-3)',  t: 'var(--verde-forte)' },
+    { id: 'bolos-festa', nome: 'Bolos de festa',        f: 'var(--verde-3)',  t: 'var(--verde-forte)', encomenda: true, prefixo: 'Bolo ',
+      nota: 'Sob encomenda, com 24 h de antecedência. Preço por kg; conte 100 g por pessoa. Ao adicionar, você escolhe massa, decoração e escrita.' },
+    { id: 'festas',      nome: 'Para festas',           f: 'var(--creme-2)',  t: '#9A7424', encomenda: true,
       nota: 'Sob encomenda, com 24 h de antecedência. Centos a partir de 50 unidades, até 4 sabores (mínimo 25 de cada).' },
   ];
   const real = new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL' });
   const zap = (msg) => 'https://wa.me/' + loja.whatsapp + '?text=' + encodeURIComponent(msg);
   const sem = (s) => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
-  const esc = (s) => s.replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  const esc = (s) => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const MAIS = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>';
 
   document.querySelectorAll('[data-zap]').forEach(a => a.href = zap(a.dataset.zap));
 
-  // Natal: destaque no topo enquanto houver itens na categoria
+  // aberto agora? (expediente de loja.json)
+  {
+    const exp = loja.expediente;
+    const el = document.getElementById('estado');
+    if (exp && el) {
+      const agora = new Date(), dom = agora.getDay() === 0, e = dom ? exp.domingo : exp.semana;
+      const min = (h) => { const [a, b] = h.split(':').map(Number); return a * 60 + b; };
+      const fmt = (h) => { const [a, b] = h.split(':').map(Number); return a + 'h' + (b ? String(b).padStart(2, '0') : ''); };
+      const m = agora.getHours() * 60 + agora.getMinutes();
+      const amanhaDom = agora.getDay() === 6;
+      let txt;
+      if (m >= min(e.abre) && m < min(e.fecha)) { el.classList.add('aberto'); txt = `Aberto agora · até as ${fmt(e.fecha)}`; }
+      else if (m < min(e.abre)) txt = `Fechado agora · abre hoje às ${fmt(e.abre)}`;
+      else txt = `Fechado agora · abre amanhã às ${fmt((amanhaDom ? exp.domingo : exp.semana).abre)}`;
+      el.querySelector('span').textContent = txt;
+    }
+  }
+
+  // Natal: destaque enquanto houver itens na categoria
   const natal = D.itens.filter(i => i.c === 'natal');
   if (natal.length) {
     document.getElementById('natal').hidden = false;
     document.querySelector('#natal .cartoes').innerHTML = natal.map(i =>
-      `<div class="cartao"><b>${esc(i.n)}</b><span>${real.format(i.p)}</span><br><button class="pedir" type="button" data-add="${i.i}">Adicionar</button></div>`).join('');
+      `<div class="cartao"><b>${esc(i.n)}</b><span>${real.format(i.p)}</span><button class="pedir" type="button" data-add="${i.i}">${MAIS} Adicionar</button></div>`).join('');
   }
 
   // Cardápio
   const grupos = document.getElementById('grupos');
   const abas = document.getElementById('abas');
   const usadas = CATS.filter(c => D.itens.some(i => i.c === c.id));
-  abas.innerHTML = usadas.map(c => `<a href="#cat-${c.id}" data-cat="${c.id}">${c.nome}</a>`).join('');
+  abas.innerHTML = usadas.map(c => {
+    const n = D.itens.filter(i => i.c === c.id).length;
+    return `<a href="#cat-${c.id}" data-cat="${c.id}" style="--cor-f:${c.f}"><span class="ic" style="color:${c.t}">${icone(c.id)}</span>${c.nome}<span class="n">${n}</span></a>`;
+  }).join('');
   grupos.innerHTML = usadas.map(c => {
     const itens = D.itens.filter(i => i.c === c.id);
     const linhas = itens.map(i => {
       const nomeCompleto = (c.prefixo || '') + i.n;
-      const preco = real.format(i.p) + (i.u === 'kg' ? ' <small>o kg</small>' : i.u === 'L' ? ' <small>o litro</small>' : '');
-      const pedir = `<button class="pedir" type="button" data-add="${i.i}" aria-label="Adicionar ${esc(nomeCompleto)}">Adicionar</button>`;
-      return `<li data-busca="${esc(sem(nomeCompleto + ' ' + c.nome))}"><span class="nome">${esc(i.n)}</span><span class="pontos"></span>${pedir}<span class="preco">${preco}</span></li>`;
+      const un = i.u === 'kg' ? 'preço do kg' : i.u === 'L' ? 'preço do litro' : '';
+      return `<li data-busca="${esc(sem(nomeCompleto + ' ' + c.nome))}">
+        <span class="it"><span class="nome">${esc(i.n)}</span>${un ? `<span class="un">${un}</span>` : ''}</span>
+        <span class="preco">${real.format(i.p)}</span>
+        <button class="pedir" type="button" data-add="${i.i}" aria-label="Adicionar ${esc(nomeCompleto)}">${MAIS}</button></li>`;
     }).join('');
-    return `<section class="grupo" id="cat-${c.id}" style="--cor:${c.cor}">
-      <h3>${c.nome}</h3>${c.nota ? `<p class="nota">${c.nota}</p>` : ''}
+    return `<section class="grupo" id="cat-${c.id}" style="--cor-f:${c.f}">
+      <div class="cab"><span class="ic" style="color:${c.t}">${icone(c.id)}</span><div><h3>${c.nome}</h3><small>${itens.length} ${itens.length === 1 ? 'item' : 'itens'}${c.encomenda ? ' · sob encomenda' : ''}</small></div></div>
+      ${c.nota ? `<p class="nota">${c.nota}</p>` : ''}
       <ul class="lista">${linhas}</ul></section>`;
   }).join('');
 
@@ -463,39 +687,52 @@
     document.getElementById('vazio').style.display = algum ? 'none' : 'block';
   });
 
-  // Aba ativa conforme a rolagem
+  // Categoria ativa conforme a rolagem
   const links = [...abas.querySelectorAll('a')];
-  const obs = new IntersectionObserver(ents => {
+  const obsCat = new IntersectionObserver(ents => {
     ents.forEach(e => {
       if (!e.isIntersecting) return;
       links.forEach(a => {
         const ativa = a.dataset.cat === e.target.id.slice(4);
         a.classList.toggle('ativa', ativa);
-        if (ativa) a.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+        if (ativa && getComputedStyle(abas).flexDirection === 'row') abas.scrollTo({ left: a.offsetLeft - 16, behavior: 'smooth' });
       });
     });
-  }, { rootMargin: '-110px 0px -60% 0px' });
-  grupos.querySelectorAll('.grupo').forEach(g => obs.observe(g));
+  }, { rootMargin: '-140px 0px -60% 0px' });
+  grupos.querySelectorAll('.grupo').forEach(g => obsCat.observe(g));
 
   // Onde estamos
-  const end = `${loja.endereco} – ${loja.bairro}, ${loja.cidade}, CEP ${loja.cep}`;
-  let dl = `<div><dt>Endereço</dt><dd>${esc(end)}</dd></div>
-    <div><dt>Telefone e WhatsApp</dt><dd><a href="${zap('Olá! Vim pelo site da Bruna Cruz.')}" target="_blank" rel="noopener">${esc(loja.telefone)}</a></dd></div>
-    <div><dt>E-mail</dt><dd><a href="mailto:${esc(loja.email)}">${esc(loja.email)}</a></dd></div>`;
+  const end = `${loja.endereco} · ${loja.bairro}, ${loja.cidade} · CEP ${loja.cep}`;
+  const ICI = {
+    end: '<path d="M12 21s-7-5.6-7-11a7 7 0 0 1 14 0c0 5.4-7 11-7 11Z"/><circle cx="12" cy="10" r="2.6"/>',
+    hora: '<circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/>',
+    fone: '<path d="M5 4h3.5l1.8 4.5-2.3 1.4a11 11 0 0 0 6.1 6.1l1.4-2.3L20 15.5V19a1.5 1.5 0 0 1-1.6 1.5A16.5 16.5 0 0 1 3.5 5.6 1.5 1.5 0 0 1 5 4Z"/>',
+    mail: '<rect x="3.5" y="5.5" width="17" height="13" rx="2.5"/><path d="m4.5 7 7.5 6 7.5-6"/>',
+    insta: '<rect x="4" y="4" width="16" height="16" rx="5"/><circle cx="12" cy="12" r="3.8"/><circle cx="16.8" cy="7.2" r=".6" fill="currentColor"/>',
+  };
+  const lin = (ic, rot, html) => `<div class="lin"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICI[ic]}</svg></span><div><small>${rot}</small>${html}</div></div>`;
+  let info = lin('end', 'Endereço', `<b>${esc(end)}</b>`);
   if (loja.horario && loja.horario.length) {
-    dl += `<div><dt>Horário</dt><dd><table class="horario">${loja.horario.map(h =>
-      `<tr><td>${esc(h.dias)}</td><td><b>${esc(h.horas)}</b></td></tr>`).join('')}</table></dd></div>`;
+    const hojeDom = new Date().getDay() === 0;
+    info += lin('hora', 'Horário', `<table class="horario">${loja.horario.map(h => {
+      const ehDom = /domingo/i.test(h.dias);
+      return `<tr${ehDom === hojeDom ? ' class="hoje"' : ''}><td>${esc(h.dias)}</td><td>${esc(h.horas)}</td></tr>`;
+    }).join('')}</table>`);
   }
+  info += lin('fone', 'Telefone e WhatsApp', `<b><a href="${zap('Olá! Vim pelo site da Bruna Cruz.')}" target="_blank" rel="noopener">${esc(loja.telefone)}</a></b>`);
+  info += lin('mail', 'E-mail', `<b><a href="mailto:${esc(loja.email)}">${esc(loja.email)}</a></b>`);
   if (loja.instagram) {
     const u = loja.instagram.replace(/^@/, '');
-    dl += `<div><dt>Instagram</dt><dd><a href="https://instagram.com/${encodeURIComponent(u)}" target="_blank" rel="noopener">@${esc(u)}</a></dd></div>`;
+    info += lin('insta', 'Instagram', `<b><a href="https://instagram.com/${encodeURIComponent(u)}" target="_blank" rel="noopener">@${esc(u)}</a></b>`);
   }
-  document.getElementById('dados-loja').innerHTML = dl;
+  document.getElementById('dados-loja').innerHTML = info;
   document.getElementById('mapa').innerHTML =
     `<iframe title="Mapa: ${esc(end)}" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
       src="https://maps.google.com/maps?q=${encodeURIComponent(loja.endereco + ', ' + loja.bairro + ', ' + loja.cidade)}&z=16&output=embed"></iframe>`;
 
   document.getElementById('aviso').textContent = `Preços do balcão em ${D.atualizado}; podem mudar sem aviso.`;
+  document.getElementById('aviso-precos').textContent = `Preços do balcão, conferidos em ${D.atualizado}. Toque no + para montar a sua encomenda.`;
+
 
   /* ================= Encomenda (sacola) ================= */
   const CHAVE = 'brunacruz-encomenda';
@@ -665,7 +902,7 @@
 
   function desenharItens() {
     if (!sacola.length) {
-      passoItens.innerHTML = `<p class="sacola-vazia">Sua encomenda está vazia.<br>Toque em <b>Adicionar</b> nos itens do cardápio.</p>`;
+      passoItens.innerHTML = `<p class="sacola-vazia">Sua encomenda está vazia.<br>Toque no <b>+</b> dos itens do cardápio.</p>`;
       pe.innerHTML = `<button class="botao botao-claro" type="button" id="ir-cardapio">Ver o cardápio</button>`;
       pe.querySelector('#ir-cardapio').onclick = () => { dlgSacola.close(); document.getElementById('cardapio').scrollIntoView(); };
       return;
@@ -713,7 +950,7 @@
   }
   F.data.addEventListener('change', preencherHoras);
   preencherHoras();
-  const hojeMais = (d) => { const x = new Date(); x.setDate(x.getDate() + d); return x.toISOString().slice(0, 10); };
+  const hojeMais = (d) => { const x = new Date(); x.setDate(x.getDate() + d); return x.getFullYear() + '-' + String(x.getMonth() + 1).padStart(2, '0') + '-' + String(x.getDate()).padStart(2, '0'); };
   F.data.min = hojeMais(1);
   try { F.nome.value = localStorage.getItem(CHAVE + '-nome') || ''; F.fone.value = localStorage.getItem(CHAVE + '-fone') || ''; } catch (e) {}
 
