@@ -2,10 +2,6 @@ categoria;id;nome no site
 # O que aparece no cardápio do site. O preço vem do panem (produto.preco_venda) quando roda gerar-cardapio.ps1.
 # Para tirar um item: apague a linha. Para pôr um novo: o id é o do cadastro do produto no panem.
 # Categorias (nesta ordem no site): natal, paes, paes-doces, salgados, lanches, doces, sobremesas, bolos, bolos-festa, festas
-natal;602;Chocotone 450 g
-natal;603;Chocotone 100 g
-natal;2267;Mini Chocotone Trufado
-natal;2268;Cookie Natalino
 paes;456;Pão Francês
 paes;2030;Pão de Queijo
 paes;2031;Pão de Queijo Mini
