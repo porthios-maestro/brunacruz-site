@@ -1,6 +1,6 @@
 :root {
   --rosa: #F2C6CE; --rosa-2: #F7DCE1; --rosa-3: #FCEFF1; --rosa-forte: #E7A3B1;
-  --verde: #6BDAD5; --verde-2: #A9E8E4; --verde-3: #E6F8F6; --verde-forte: #2E9E98;
+  --verde: #6BDAD5; --verde-2: #A9E8E4; --verde-3: #E6F8F6; --verde-forte: #26908A;
   --creme: #F1E6B2; --creme-2: #FBF6DF; --coral: #EC9687; --coral-forte: #D9604C; --coral-texto: #A93A28; --verde-texto: #1B6E69;
   --grafite: #1F2224; --grafite-2: #3A4046; --cinza: #59636C; --linha: #ECE6E7;
   --branco: #fff; --fundo: #FFFCFB;
@@ -29,7 +29,7 @@ button { font: inherit; color: inherit; }
 
 /* botões */
 .botao { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 48px; border: 0; border-radius: 999px;
-         padding: 16px 24px; font: 700 var(--t3)/24px var(--texto); text-decoration: none; cursor: pointer; white-space: nowrap; transition: transform .15s, background .15s, box-shadow .15s; }
+         padding: 8px 24px; font: 700 var(--t3)/24px var(--texto); text-decoration: none; cursor: pointer; white-space: nowrap; transition: transform .15s, background .15s, box-shadow .15s; }
 .botao svg { width: 24px; height: 24px; flex: none; }
 .botao:active { transform: translateY(1px); }
 .botao-zap { background: var(--grafite); color: var(--branco); box-shadow: 0 6px 18px -8px rgba(31,34,36,.6); }
@@ -38,7 +38,7 @@ button { font: inherit; color: inherit; }
 .botao-claro:hover { box-shadow: inset 0 0 0 1.5px var(--grafite); }
 
 /* topo */
-header { position: sticky; top: 0; z-index: 30; background: rgba(255,252,251,.86); backdrop-filter: saturate(1.4) blur(14px); -webkit-backdrop-filter: saturate(1.4) blur(14px); border-bottom: 1px solid rgba(31,34,36,.06); }
+header { position: sticky; top: 0; z-index: 30; background: var(--fundo); box-shadow: inset 0 -1px rgba(31,34,36,.08); }
 header .faixa { display: flex; align-items: center; gap: 24px; height: 80px; }
 header .marca img { height: 48px; width: auto; }
 header nav { display: flex; gap: 8px; margin-left: auto; }
@@ -104,7 +104,7 @@ header nav a[aria-current] { background: var(--rosa-3); color: var(--grafite); b
 .busca svg { position: absolute; left: 18px; top: 50%; transform: translateY(-50%); width: 24px; height: 24px; color: var(--cinza); }
 .cardapio .corpo { display: grid; grid-template-columns: 240px minmax(0, 1fr); gap: clamp(24px, 4vw, 56px); align-items: start; }
 .abas { position: sticky; top: 96px; display: flex; flex-direction: column; gap: 8px; }
-.abas a { display: flex; align-items: center; gap: 16px; text-decoration: none; font-weight: 600; font-size: var(--t3); min-height: 48px; padding: 8px; border-radius: 16px; color: var(--grafite-2); }
+.abas a { display: flex; align-items: center; gap: 8px; text-decoration: none; font-weight: 600; font-size: var(--t3); min-height: 48px; padding: 8px; border-radius: 16px; color: var(--grafite-2); }
 .abas a .ic { width: 32px; height: 32px; border-radius: 16px; display: grid; place-items: center; background: var(--cor-f, var(--rosa-3)); flex: none; }
 .abas a .ic svg { width: 24px; height: 24px; }
 .abas a .n { margin-left: auto; font-size: var(--t4); color: var(--cinza); font-weight: 600; }
@@ -214,9 +214,9 @@ dialog.gaveta { margin: 0 0 0 auto; height: 100dvh; max-height: 100dvh; border-r
 .sacola-vazia { color: var(--cinza); text-align: center; padding: 48px 0; }
 .aviso-sacola { position: fixed; left: 50%; bottom: max(20px, env(safe-area-inset-bottom)); transform: translateX(-50%) translateY(140px); background: var(--grafite); color: var(--branco);
                 padding: 8px 8px 8px 24px; border-radius: 999px; font-weight: 600; z-index: 60; transition: transform .3s cubic-bezier(.2,.9,.3,1.2); display: flex; gap: 16px; align-items: center;
-                max-width: calc(100vw - 24px); box-shadow: 0 16px 40px -12px rgba(31,34,36,.6); }
+                width: max-content; max-width: calc(100vw - 32px); box-shadow: 0 0 0 1.5px rgba(255,255,255,.35), 0 16px 40px -12px rgba(31,34,36,.6); }
 .aviso-sacola.mostra { transform: translateX(-50%) translateY(0); }
-.aviso-sacola button { background: var(--rosa); border: 0; border-radius: 999px; min-height: 48px; padding: 8px 16px; font-weight: 700; font-size: var(--t4); cursor: pointer; white-space: nowrap; }
+.aviso-sacola button { flex: none; background: var(--rosa); color: var(--grafite); border: 0; border-radius: 999px; min-height: 48px; padding: 8px 16px; font-weight: 700; font-size: var(--t4); cursor: pointer; white-space: nowrap; }
 
 @media (max-width: 1000px) {
   header nav { display: none; position: absolute; left: 0; right: 0; top: 100%; flex-direction: column; gap: 2px; margin: 0; padding: 8px var(--gutter) 16px; background: var(--fundo); border-bottom: 1px solid var(--linha); box-shadow: 0 18px 30px -18px rgba(31,34,36,.3); }
@@ -406,7 +406,7 @@ footer .aviso { grid-column: 1 / -1; text-align: left; border-top: 1px solid rgb
 .relato { max-width: 66ch; }
 .relato p { font-size: var(--t3); line-height: 24px; color: var(--grafite-2); }
 .relato p + p { margin-top: 16px; }
-.relato .abre { font: 600 var(--t2)/var(--l2) var(--display); color: var(--grafite); }
+.relato .abre { font-weight: 600; color: var(--grafite); }
 .relato h3 { margin: 40px 0 16px; }
 .relato .assina { font: 600 var(--t2)/var(--l2) var(--display); color: var(--coral-texto); margin-top: 24px; }
 .lateral { position: sticky; top: 110px; display: grid; gap: 24px; }

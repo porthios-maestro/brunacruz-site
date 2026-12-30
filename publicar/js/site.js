@@ -248,7 +248,7 @@
         <p style="margin-top:0">Mínimo de 50 unidades, até 4 sabores, com pelo menos 25 de cada. Escreva os sabores que você quer: a gente confirma o que tem.</p>
         <div id="sabores"></div>
         <button class="link" type="button" id="mais-sabor">+ Outro sabor</button>
-        <div style="height:14px"></div>
+        <div style="height:16px"></div>
         <div class="resumo-valor" id="valor-item"></div>`;
       const caixa = corpoItem.querySelector('#sabores');
       const linhaSabor = () => {
@@ -345,8 +345,8 @@
 
   function rodapeTotal() {
     const t = total();
-    let h = `<div class="resumo-valor">Total ${temEstimado() ? 'estimado' : ''}: ${real.format(t)}`;
-    if (t > 250) h += `<br><small>Acima de R$ 250: entrada de 30% (${real.format(t * 0.3)}) para confirmar.</small>`;
+    let h = `<div class="resumo-valor">Total${temEstimado() ? ' estimado' : ''}<span class="total">${real.format(t).replace(/^R\$\s*/, '<span class="rs">R$</span> ')}</span>`;
+    if (t > 250) h += `<small>Acima de R$ 250: entrada de 30% (${real.format(t * 0.3)}) para confirmar.</small>`;
     return h + '</div>';
   }
 

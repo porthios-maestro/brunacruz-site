@@ -1,7 +1,7 @@
 # Prompt visual do site
 
 Adapta ao brunacruz.com.br o padrão do PDV (`D:\panem\docs\PDV-VISUAL.md`). Escrito em 30/12/2026.
-**Situação: proposta. Nada disto foi aplicado ao site ainda.**
+**Situação: aplicado no ramo `visual-novo`, à espera da aprovação do usuário para publicar.**
 
 O PDV é ferramenta de quem trabalha com pressa; o site é a vitrine de quem está com vontade de comer. Vêm do PDV a clareza e
 a disciplina. Ficam do site as cores da Bruna, as curvas, o desenho do bolo e o tom carinhoso.
@@ -42,7 +42,7 @@ A resposta é o maior texto, no topo, sem moldura. O resto vem em ordem de impor
 
 ### 3. Letra: 4 tamanhos e 3 pesos
 
-| Computador | Celular | Uso |
+| Computador (72 a partir de 1200 de largura) | Celular | Uso |
 |---|---|---|
 | 72 | 40 | a resposta da página, uma por tela (Fredoka) |
 | 32 | 24 | título de seção e de cartão, total da sacola (Fredoka) |
@@ -60,7 +60,7 @@ A resposta é o maior texto, no topo, sem moldura. O resto vem em ordem de impor
 - Cantos de 24 nos cartões e de 16 nos campos; botão continua redondo. Sem cartão dentro de cartão.
 - Lista usa linha embaixo, não um cartão por item.
 - **Foto só de verdade e só de produto, loja ou pessoas.** Nunca como fundo atrás de texto. Sem foto, fica a ilustração.
-- Sem animação que chame atenção e sem vidro translúcido. As transições curtas dos botões podem ficar.
+- Sem animação que chame atenção e sem vidro translúcido: o topo passa a ser cor cheia. As transições curtas dos botões podem ficar.
 
 ### 5. Contraste
 
@@ -75,7 +75,8 @@ Mínimo de 4,5 no texto e de 3 na letra de 24 ou mais e nos ícones. As cores da
 
 - Sobre o rosa e o verde-água cheios, letra só em grafite (`#1F2224` ou `#3A4046`).
 - O número na bolinha da sacola é branco sobre coral, 3,7. Passa a usar o fundo `#A93A28`.
-- `#D9604C` continua nos desenhos e ícones.
+- `#D9604C` continua nos desenhos e ícones. O verde dos ícones passa de `#2E9E98` a `#26908A`, para chegar a 3 sobre o verde claro.
+- "Ver encomenda", no aviso de item adicionado, era branco sobre rosa (1,5); passa a grafite.
 
 ### 6. Cor com significado
 
