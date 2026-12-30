@@ -35,6 +35,15 @@
   const MAIS = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>';
 
   const $ = (id) => document.getElementById(id);
+
+  // horário de um dia (Date ao meio-dia ou "aaaa-mm-dd"): a exceção de loja.json manda; null = fechado
+  const EXP = loja.expediente || { semana: { abre: '06:30', fecha: '19:30' }, domingo: { abre: '07:00', fecha: '12:00' } };
+  const EXC = loja.excecoes || {};
+  const iso = (d) => d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+  const expedienteDo = (data) => data in EXC ? EXC[data] : new Date(data + 'T12:00:00').getDay() === 0 ? EXP.domingo : EXP.semana;
+  const minutos = (h) => { const [a, b] = h.split(':').map(Number); return a * 60 + b; };
+  const horaCurta = (h) => { const [a, b] = h.split(':').map(Number); return a + 'h' + (b ? String(b).padStart(2, '0') : ''); };
+  const hojeMais = (d) => { const x = new Date(); x.setDate(x.getDate() + d); return iso(x); };
   document.querySelectorAll('[data-zap]').forEach(a => a.href = zap(a.dataset.zap));
 
   // endereços antigos da página única (brunacruz.com.br/#cardapio etc.) levam à página nova
@@ -57,20 +66,21 @@
     }
   }
 
-  // aberto agora? (expediente de loja.json)
+  // aberto agora?
   {
-    const exp = loja.expediente;
     const el = document.getElementById('estado');
-    if (exp && el) {
-      const agora = new Date(), dom = agora.getDay() === 0, e = dom ? exp.domingo : exp.semana;
-      const min = (h) => { const [a, b] = h.split(':').map(Number); return a * 60 + b; };
-      const fmt = (h) => { const [a, b] = h.split(':').map(Number); return a + 'h' + (b ? String(b).padStart(2, '0') : ''); };
-      const m = agora.getHours() * 60 + agora.getMinutes();
-      const amanhaDom = agora.getDay() === 6;
+    if (el) {
+      const agora = new Date(), e = expedienteDo(iso(agora)), m = agora.getHours() * 60 + agora.getMinutes();
       let txt;
-      if (m >= min(e.abre) && m < min(e.fecha)) { el.classList.add('aberto'); txt = `Aberto agora · até as ${fmt(e.fecha)}`; }
-      else if (m < min(e.abre)) txt = `Fechado agora · abre hoje às ${fmt(e.abre)}`;
-      else txt = `Fechado agora · abre amanhã às ${fmt((amanhaDom ? exp.domingo : exp.semana).abre)}`;
+      if (e && m >= minutos(e.abre) && m < minutos(e.fecha)) { el.classList.add('aberto'); txt = `Aberto agora · até as ${horaCurta(e.fecha)}`; }
+      else if (e && m < minutos(e.abre)) txt = `Fechado agora · abre hoje às ${horaCurta(e.abre)}`;
+      else {
+        let n = 1;
+        while (n < 14 && !expedienteDo(hojeMais(n))) n++;
+        const dia = n === 1 ? 'amanhã' : new Date(hojeMais(n) + 'T12:00:00').toLocaleDateString('pt-BR', { weekday: 'long' });
+        const prox = expedienteDo(hojeMais(n));
+        txt = `${e ? 'Fechado agora' : 'Fechado hoje'}${prox ? ` · abre ${dia} às ${horaCurta(prox.abre)}` : ''}`;
+      }
       el.querySelector('span').textContent = txt;
     }
   }
@@ -149,10 +159,14 @@
   const lin = (ic, rot, html) => `<div class="lin"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICI[ic]}</svg></span><div><small>${rot}</small>${html}</div></div>`;
   let info = lin('end', 'Endereço', `<b>${esc(end)}</b>`);
   if (loja.horario && loja.horario.length) {
-    const hojeDom = new Date().getDay() === 0;
+    const hoje = hojeMais(0), hojeDom = new Date().getDay() === 0, ate = hojeMais(14);
+    const especiais = Object.keys(EXC).filter(d => d >= hoje && d <= ate).sort();
     info += lin('hora', 'Horário', `<table class="horario">${loja.horario.map(h => {
       const ehDom = /domingo/i.test(h.dias);
-      return `<tr${ehDom === hojeDom ? ' class="hoje"' : ''}><td>${esc(h.dias)}</td><td>${esc(h.horas)}</td></tr>`;
+      return `<tr${ehDom === hojeDom && !(hoje in EXC) ? ' class="hoje"' : ''}><td>${esc(h.dias)}</td><td>${esc(h.horas)}</td></tr>`;
+    }).join('')}${especiais.map(d => {
+      const e = EXC[d], [, mes, dia] = d.split('-');
+      return `<tr${d === hoje ? ' class="hoje"' : ''}><td>${dia === '01' ? '1º' : Number(dia)}/${mes}</td><td>${e ? `${horaCurta(e.abre)} às ${horaCurta(e.fecha)}` : 'Fechado'}</td></tr>`;
     }).join('')}</table>`);
   }
   info += lin('fone', 'Telefone e WhatsApp', `<b><a href="${zap('Olá! Vim pelo site da Bruna Cruz.')}" target="_blank" rel="noopener">${esc(loja.telefone)}</a></b>`);
@@ -369,24 +383,21 @@
 
   // ---------- dados e envio ----------
   const F = passoDados.elements;
-  // horários de retirada/entrega conforme o dia (domingo tem expediente menor), de 30 em 30 min até meia hora antes de fechar
-  const EXP = loja.expediente || { semana: { abre: '06:30', fecha: '19:30' }, domingo: { abre: '07:00', fecha: '12:00' } };
-  const minutos = (h) => { const [a, b] = h.split(':').map(Number); return a * 60 + b; };
+  // horários de retirada/entrega conforme o dia, de 30 em 30 min até meia hora antes de fechar; dia fechado não tem horário
   const hhmm = (m) => String(Math.floor(m / 60)).padStart(2, '0') + ':' + String(m % 60).padStart(2, '0');
-  const ehDomingo = (data) => data && new Date(data + 'T12:00:00').getDay() === 0;
   function horasDo(data) {
-    const e = ehDomingo(data) ? EXP.domingo : EXP.semana, r = [];
+    const e = data ? expedienteDo(data) : EXP.semana, r = [];
+    if (!e) return r;
     for (let m = minutos(e.abre); m <= minutos(e.fecha) - 30; m += 30) r.push(hhmm(m));
     return r;
   }
   function preencherHoras() {
     const antes = F.hora.value, lista = horasDo(F.data.value);
-    F.hora.innerHTML = '<option value="">Escolha</option>' + lista.map(h => `<option>${h}</option>`).join('');
+    F.hora.innerHTML = `<option value="">${lista.length ? 'Escolha' : 'Fechado neste dia'}</option>` + lista.map(h => `<option>${h}</option>`).join('');
     if (lista.includes(antes)) F.hora.value = antes;
   }
   F.data.addEventListener('change', preencherHoras);
   preencherHoras();
-  const hojeMais = (d) => { const x = new Date(); x.setDate(x.getDate() + d); return x.getFullYear() + '-' + String(x.getMonth() + 1).padStart(2, '0') + '-' + String(x.getDate()).padStart(2, '0'); };
   F.data.min = hojeMais(1);
   try { F.nome.value = localStorage.getItem(CHAVE + '-nome') || ''; F.fone.value = localStorage.getItem(CHAVE + '-fone') || ''; } catch (e) {}
 
@@ -420,9 +431,11 @@
         if (!v(c)) return falta('Para entrega, informe ' + m + '.', c);
     }
     if (!v('data')) return falta('Escolha o dia.', 'data');
+    const horas = horasDo(v('data'));
+    if (!horas.length) return falta('Nesse dia a loja está fechada. Escolha outro dia.', 'data');
     if (!v('hora')) return falta('Escolha o horário.', 'hora');
-    if (!horasDo(v('data')).includes(v('hora')))
-      return falta(ehDomingo(v('data')) ? 'No domingo abrimos das 7h às 12h. Escolha outro horário.' : 'Escolha um horário entre 6h30 e 19h.', 'hora');
+    if (!horas.includes(v('hora')))
+      return falta(`Nesse dia, escolha um horário entre ${horaCurta(horas[0])} e ${horaCurta(horas[horas.length - 1])}.`, 'hora');
     const quando = new Date(v('data') + 'T' + v('hora') + ':00');
     if (isNaN(quando) || quando - new Date() < 24 * 3600 * 1000)
       return falta('Precisamos de pelo menos 24 horas de antecedência. Escolha outro dia ou horário.', 'data');

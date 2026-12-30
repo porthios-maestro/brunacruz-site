@@ -8,6 +8,7 @@ envio para a main (`.github\workflows\publicar.yml`). Domínio brunacruz.com.br 
 
 ## Pastas
 - `publicar\` — é o site. Tudo o que está aqui vai para a hospedagem (index.html, dados.js, img\).
+- `loja.json`, em `excecoes`: horário diferente num dia só (feriado). `"2026-12-31": { "abre": "06:30", "fecha": "18:30" }`, ou `"2027-01-01": null` para fechado. O site mostra nos 14 dias antes e não aceita encomenda no dia fechado.
 - `itens.csv` — quais produtos aparecem, em que categoria e com que nome. O id é o do produto no panem.
 - `loja.json` — endereço, WhatsApp, e-mail, **horário** e **Instagram** (vazios: o site esconde o que estiver vazio).
   Horário, por exemplo: `"horario": [{"dias": "Seg a sáb", "horas": "6h às 20h"}, {"dias": "Dom", "horas": "6h às 12h"}]`
