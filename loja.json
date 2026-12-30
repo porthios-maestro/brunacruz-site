@@ -15,5 +15,9 @@
   "expediente": {
     "semana":  { "abre": "06:30", "fecha": "19:30" },
     "domingo": { "abre": "07:00", "fecha": "12:00" }
+  },
+  "excecoes": {
+    "2026-12-31": { "abre": "06:30", "fecha": "18:30" },
+    "2027-01-01": null
   }
 }
