@@ -1,7 +1,7 @@
 # Prompt visual do site
 
 Adapta ao brunacruz.com.br o padrão do PDV (`D:\panem\docs\PDV-VISUAL.md`). Escrito em 30/12/2026.
-**Situação: aplicado no ramo `visual-novo`, à espera da aprovação do usuário para publicar.**
+**Situação: aprovado pelo usuário e publicado em 30/12/2026.**
 
 O PDV é ferramenta de quem trabalha com pressa; o site é a vitrine de quem está com vontade de comer. Vêm do PDV a clareza e
 a disciplina. Ficam do site as cores da Bruna, as curvas, o desenho do bolo e o tom carinhoso.
